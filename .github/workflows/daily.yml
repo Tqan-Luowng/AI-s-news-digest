@@ -1,0 +1,108 @@
+name: Daily AI News Digest
+
+on:
+  schedule:
+    - cron: "17 22 * * *"
+    - cron: "17 23 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run preview only without committing or sending to Discord"
+        type: boolean
+        default: false
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-ai-news-digest
+  cancel-in-progress: false
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout latest branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Dry run preview
+        if: inputs.dry_run == true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m src.main run --dry-run --no-llm
+
+      - name: Build digest
+        id: build
+        if: inputs.dry_run != true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m src.main build --no-llm
+
+      - name: Commit and push data after build
+        if: inputs.dry_run != true && steps.build.outputs.did_work == 'true'
+        run: |
+          if git diff --quiet -- data/ && [ -z "$(git ls-files --others --exclude-standard -- data/)" ]; then
+            echo "No changes in data/ after build."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git commit -m "chore(data): build daily digest [skip ci]"
+          git pull --rebase origin "${{ github.event.repository.default_branch }}"
+          git push origin "HEAD:${{ github.event.repository.default_branch }}"
+
+      - name: Send digest
+        if: inputs.dry_run != true && steps.build.outputs.did_work == 'true'
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python -m src.main send
+
+      - name: Commit and push data after send
+        if: always() && inputs.dry_run != true && steps.build.outputs.did_work == 'true'
+        run: |
+          if git diff --quiet -- data/ && [ -z "$(git ls-files --others --exclude-standard -- data/)" ]; then
+            echo "No changes in data/ after send."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git commit -m "chore(data): update send state [skip ci]"
+          git pull --rebase origin "${{ github.event.repository.default_branch }}"
+          git push origin "HEAD:${{ github.event.repository.default_branch }}"
+
+      - name: Alert on workflow failure
+        if: failure()
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          set +x
+          if [ -z "${DISCORD_WEBHOOK_URL}" ]; then
+            echo "Webhook secret is not configured; skipping failure alert."
+            exit 0
+          fi
+          if ! curl -fsS -H "Content-Type: application/json" \
+            -d '{"embeds":[{"title":"Cảnh báo bản tin AI & SE","description":"Workflow daily.yml gặp sự cố. Vui lòng kiểm tra tab GitHub Actions.","color":14427686}],"allowed_mentions":{"parse":[]}}' \
+            "${DISCORD_WEBHOOK_URL}" > /dev/null 2>&1; then
+            echo "Failed to post Discord failure alert." >&2
+            exit 1
+          fi
+
+      - name: Check digest health
+        if: inputs.dry_run != true && steps.build.outputs.did_work == 'true'
+        run: python -m src.main check
