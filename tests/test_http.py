@@ -154,7 +154,7 @@ def test_max_bytes_gzip_not_double_decompressed():
     resp = http.get("https://example.com/gz", max_bytes=2_000_000)
     assert resp.text == plain
     assert "content-encoding" not in {k.lower() for k in resp.headers.keys()}
-    assert "content-length" not in {k.lower() for k in resp.headers.keys()}
+    assert int(resp.headers["content-length"]) == len(plain.encode("utf-8"))
 
 
 def test_post_429_retry_after_body():
