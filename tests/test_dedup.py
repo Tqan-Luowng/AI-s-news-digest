@@ -53,11 +53,35 @@ def test_other_params_kept_and_trailing_slash():
 def test_normalize_url_more_tracking_and_fragment():
     assert (
         normalize_url(
-            "  HTTPS://Example.COM:443/post/?utm_campaign=c&fbclid=1&gclid=2&b=2&a=1#top  "
+            "  HTTPS://Example.COM:443/post/?utm_campaign=c&source=newsletter&fbclid=1&gclid=2&b=2&a=1#top  "
         )
         == "https://example.com/post?a=1&b=2"
     )
     assert normalize_url("http://example.com:80/") == "http://example.com"
+
+
+def test_normalize_url_github_root_canonicalization():
+    assert (
+        normalize_url("http://www.github.com/Foo/Bar.git?source=hn#readme")
+        == "https://github.com/Foo/Bar"
+    )
+    assert (
+        normalize_url("http://github.com/Foo/Bar/") == "https://github.com/Foo/Bar"
+    )
+    assert (
+        normalize_url("https://github.com/Foo/Bar.git")
+        == "https://github.com/Foo/Bar"
+    )
+    # Non-root GitHub link stays non-root (and preserves scheme/host/path)
+    assert (
+        normalize_url("http://www.github.com/Foo/Bar/issues/3?source=hn&page=2")
+        == "http://www.github.com/Foo/Bar/issues/3?page=2"
+    )
+    # Reserved GitHub paths are not treated as owner/repo roots
+    assert (
+        normalize_url("http://github.com/topics/llm")
+        == "http://github.com/topics/llm"
+    )
 
 
 def test_merge_github_and_hn_same_repo():

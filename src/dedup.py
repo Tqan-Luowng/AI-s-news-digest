@@ -18,6 +18,7 @@ _TRACKING_PARAMS = frozenset(
         "ref",
         "ref_src",
         "ref_url",
+        "source",
         "fbclid",
         "gclid",
         "mc_cid",
@@ -123,6 +124,22 @@ def normalize_url(url: str) -> str:
     ]
     query_pairs.sort()
     query = urlencode(query_pairs)
+
+    bare_host = host[4:] if host.startswith("www.") else host
+    segments = [seg for seg in path.split("/") if seg]
+    if (
+        scheme in ("http", "https")
+        and bare_host == "github.com"
+        and len(segments) == 2
+        and segments[0].lower() not in _GITHUB_RESERVED
+    ):
+        owner, repo = segments
+        if repo.lower().endswith(".git") and len(repo) > 4:
+            repo = repo[:-4]
+        scheme = "https"
+        netloc = "github.com"
+        path = f"/{owner}/{repo}"
+
     return urlunsplit((scheme, netloc, path, query, ""))
 
 
