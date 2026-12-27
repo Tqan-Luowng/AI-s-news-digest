@@ -1,0 +1,271 @@
+from __future__ import annotations
+
+import logging
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass
+from datetime import date, datetime
+from typing import Any
+
+from src.collectors import github, hackernews, huggingface, rss
+from src.config import Secrets, Settings, local_date
+from src.dedup import drop_sent, merge_duplicates
+from src.health import evaluate, missed_days
+from src.http import Http
+from src.llm import Llm
+from src.models import (
+    CollectResult,
+    DigestEntry,
+    HistoryEntry,
+    NewsItem,
+    Outbox,
+    OutboxMessage,
+    Source,
+    SourceStatus,
+)
+from src.rank import fallback_selection, rank_items, top_candidates
+from src.render import _safe_link_url, render_alert, render_digest, render_notice
+from src.state import Store, digest_done, pending_messages
+
+logger = logging.getLogger(__name__)
+
+Collector = Callable[[Settings, Http, datetime], CollectResult]
+
+
+@dataclass
+class BuildReport:
+    skipped: bool
+    resumed: bool
+    outbox: Outbox | None
+    statuses: list[SourceStatus]
+
+
+def _infer_source(fn: Callable[..., Any]) -> Source:
+    hint = f"{getattr(fn, '__module__', '')} {getattr(fn, '__name__', '')}".lower()
+    if "github" in hint:
+        return "github"
+    if "hackernews" in hint or "hn" in hint:
+        return "hackernews"
+    if "huggingface" in hint or "hf" in hint:
+        return "huggingface"
+    return "rss"
+
+
+def _run_collector(
+    fn: Callable[[], CollectResult],
+    source_hint: Source,
+) -> CollectResult:
+    try:
+        return fn()
+    except Exception as exc:
+        logger.warning("Collector %s failed: %s", source_hint, exc)
+        return CollectResult(
+            items=[],
+            statuses=[
+                SourceStatus(
+                    source=source_hint,
+                    state="error",
+                    detail=str(exc) or exc.__class__.__name__,
+                )
+            ],
+        )
+
+
+def _match_entries_for_payload(
+    payload: dict[str, Any],
+    remaining: list[DigestEntry],
+) -> tuple[list[DigestEntry], list[DigestEntry]]:
+    blob = "\n".join(
+        str(embed.get("description", ""))
+        for embed in payload.get("embeds", [])
+        if isinstance(embed, dict)
+    )
+    matched: list[DigestEntry] = []
+    still_remaining: list[DigestEntry] = []
+    for entry in remaining:
+        safe_url = _safe_link_url(entry.item.canonical_url)
+        token = f"]({safe_url})" if safe_url else entry.item.title.strip()
+        if token and token in blob:
+            matched.append(entry)
+        else:
+            still_remaining.append(entry)
+    return matched, still_remaining
+
+
+def _history_entry(entry: DigestEntry, run_date: date) -> HistoryEntry:
+    return HistoryEntry(
+        url=entry.item.canonical_url,
+        related_urls=list(entry.item.related_urls),
+        title=entry.item.title,
+        source=entry.item.source,
+        sent_date=run_date,
+    )
+
+
+def _build_outbox_messages(
+    entries: list[DigestEntry],
+    statuses: list[SourceStatus],
+    alerts: list[str],
+    *,
+    now: datetime,
+    tz: str,
+    run_date: date,
+    missed: int,
+) -> list[OutboxMessage]:
+    messages: list[OutboxMessage] = []
+    idx = 0
+
+    if alerts:
+        messages.append(
+            OutboxMessage(
+                index=idx,
+                kind="alert",
+                payload=render_alert(alerts),
+                item_ids=[],
+                history=[],
+            )
+        )
+        idx += 1
+
+    if not entries:
+        messages.append(
+            OutboxMessage(
+                index=idx,
+                kind="notice",
+                payload=render_notice(statuses, now=now, tz=tz, missed_days=missed),
+                item_ids=[],
+                history=[],
+            )
+        )
+        return messages
+
+    payloads = render_digest(entries, statuses, now=now, tz=tz, missed_days=missed)
+    remaining = list(entries)
+    for pos, payload in enumerate(payloads):
+        matched, remaining = _match_entries_for_payload(payload, remaining)
+        if pos == len(payloads) - 1 and remaining:
+            matched.extend(remaining)
+            remaining = []
+        messages.append(
+            OutboxMessage(
+                index=idx,
+                kind="digest",
+                payload=payload,
+                item_ids=[e.item.id for e in matched],
+                history=[_history_entry(e, run_date) for e in matched],
+            )
+        )
+        idx += 1
+
+    return messages
+
+
+def build(
+    cfg: Settings,
+    secrets: Secrets,
+    store: Store,
+    http: Http,
+    now: datetime,
+    *,
+    llm: Llm | None,
+    collectors: Sequence[Collector] | None = None,
+    llm_fallback: bool = False,
+    ignore_existing: bool = False,
+) -> BuildReport:
+    del secrets, llm  # LLM wiring added in Task 16.
+
+    run_date = local_date(now, cfg.timezone)
+    existing = store.load_outbox()
+
+    if not ignore_existing:
+        if digest_done(existing, run_date):
+            return BuildReport(skipped=True, resumed=False, outbox=existing, statuses=[])
+        if pending_messages(existing, run_date):
+            return BuildReport(skipped=False, resumed=True, outbox=existing, statuses=[])
+
+    history = store.load_history()
+    health = store.load_health()
+    snapshots = store.load_snapshots()
+    snapshots_dirty = False
+
+    items: list[NewsItem] = []
+    statuses: list[SourceStatus] = []
+
+    if collectors is None:
+        non_gh_specs: tuple[tuple[Source, Collector], ...] = (
+            ("rss", rss.collect),
+            ("hackernews", hackernews.collect),
+            ("huggingface", huggingface.collect),
+        )
+        for src, fn in non_gh_specs:
+            res = _run_collector(lambda f=fn: f(cfg, http, now), src)
+            items.extend(res.items)
+            statuses.extend(res.statuses)
+
+        hints = github.repos_from_items(items)
+        gh_res = _run_collector(
+            lambda: github.collect(cfg, http, now, snapshots, hint_repos=hints),
+            "github",
+        )
+        items.extend(gh_res.items)
+        statuses.extend(gh_res.statuses)
+        snapshots_dirty = True
+    else:
+        for fn in collectors:
+            src = _infer_source(fn)
+            res = _run_collector(lambda f=fn: f(cfg, http, now), src)
+            items.extend(res.items)
+            statuses.extend(res.statuses)
+
+    merged = merge_duplicates(items)
+    fresh = drop_sent(merged, history, now, days=cfg.digest.dedup_days)
+    ranked = rank_items(fresh)
+    candidates = top_candidates(ranked)
+
+    store.save_candidates(run_date, ranked)
+    store.prune_candidates(run_date, days=30)
+
+    selection = fallback_selection(candidates, max_items=cfg.digest.max_items)
+    by_id = {item.id: item for item in candidates}
+    selected_items = [by_id[iid] for iid in selection.selected_ids if iid in by_id]
+
+    entries = [
+        DigestEntry(
+            item=item,
+            summary_vi=item.description.strip() or None,
+            why_vi=None,
+            ai_summarized=False,
+        )
+        for item in selected_items
+    ]
+
+    official_feeds = {f.name for f in cfg.rss.feeds if f.official}
+    health_report, new_health = evaluate(
+        statuses,
+        health,
+        llm_fallback=llm_fallback,
+        official_feeds=official_feeds,
+    )
+    missed = missed_days(health, run_date)
+
+    messages = _build_outbox_messages(
+        entries,
+        statuses,
+        health_report.alerts,
+        now=now,
+        tz=cfg.timezone,
+        run_date=run_date,
+        missed=missed,
+    )
+    outbox = Outbox(
+        run_date=run_date,
+        degraded=health_report.degraded,
+        reasons=health_report.reasons,
+        messages=messages,
+    )
+
+    store.save_health(new_health)
+    store.save_outbox(outbox)
+    if snapshots_dirty:
+        store.save_snapshots(snapshots, now)
+
+    return BuildReport(skipped=False, resumed=False, outbox=outbox, statuses=statuses)
