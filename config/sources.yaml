@@ -1,0 +1,35 @@
+timezone: Asia/Ho_Chi_Minh
+llm:
+  model: gemini-3.5-flash-lite
+  fallback_model: gemini-3.1-flash-lite
+github:
+  new_repo_days: 30
+  new_repo_min_stars: 100
+  rising_min_delta: 30
+  watchlist_max: 300
+  topics: [llm, ai-agent, mcp, rag, inference, developer-tools]
+  watch: []
+hackernews:
+  min_points: 80
+  hours: 48
+  keywords: [AI, LLM, agent, compiler]
+digest:
+  max_items: 10
+  dedup_days: 30
+rss:
+  feeds:
+    - name: OpenAI
+      url: https://openai.com/news/rss.xml
+      official: true
+    - name: DeepMind
+      url: https://deepmind.google/blog/rss.xml
+      official: true
+    - name: Hugging Face Blog
+      url: https://huggingface.co/blog/feed.xml
+      official: true
+    - name: Mistral
+      url: https://raw.githubusercontent.com/alan-turing-institute/ai-rss-feeds/refs/heads/main/feeds/mistral-news.xml
+      official: true
+    - name: Simon Willison
+      url: https://simonwillison.net/atom/everything/
+      official: false
