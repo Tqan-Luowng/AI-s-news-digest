@@ -74,8 +74,22 @@ def test_build_step_receives_github_token() -> None:
     steps = _steps(_load_workflow())
     build = _find_step(steps, lambda s: s.get("id") == "build")
     assert "src.main build" in build["run"]
-    assert "--no-llm" in build["run"]
     assert build["env"]["GITHUB_TOKEN"] == "${{ secrets.GITHUB_TOKEN }}"
+
+
+def test_no_llm_flag_removed() -> None:
+    steps = _steps(_load_workflow())
+    for step in steps:
+        assert "--no-llm" not in str(step.get("run", ""))
+
+
+def test_build_step_receives_gemini_key() -> None:
+    steps = _steps(_load_workflow())
+    build = _find_step(steps, lambda s: s.get("id") == "build")
+    dry_run = _find_step(steps, lambda s: "--dry-run" in str(s.get("run", "")))
+    for step in (build, dry_run):
+        assert step["env"]["GEMINI_API_KEY"] == "${{ secrets.GEMINI_API_KEY }}"
+        assert step["env"]["GITHUB_TOKEN"] == "${{ secrets.GITHUB_TOKEN }}"
 
 
 def test_failure_alert_step_present_and_does_not_echo_secret() -> None:
