@@ -1,0 +1,73 @@
+[
+  {
+    "url": "https://github.com/walidboulanouar/freefall",
+    "related_urls": [],
+    "title": "walidboulanouar/freefall",
+    "source": "github",
+    "sent_date": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/context-dot-dev/blood-browser",
+    "related_urls": [],
+    "title": "context-dot-dev/blood-browser",
+    "source": "github",
+    "sent_date": "2026-12-27"
+  },
+  {
+    "url": "https://github.com/wrong-nebula/sculta",
+    "related_urls": [],
+    "title": "wrong-nebula/sculta",
+    "source": "github",
+    "sent_date": "2026-12-27"
+  },
+  {
+    "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+    "related_urls": [
+      "https://news.ycombinator.com/item?id=51062875"
+    ],
+    "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
+    "source": "hackernews",
+    "sent_date": "2026-12-27"
+  },
+  {
+    "url": "https://www.nippon.com/en/articles/-/58275",
+    "related_urls": [
+      "https://news.ycombinator.com/item?id=51072023"
+    ],
+    "title": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
+    "source": "hackernews",
+    "sent_date": "2026-12-27"
+  },
+  {
+    "url": "https://www.biometricupdate.com/202612/us-bill-would-require-identity-checks-to-download-certain-ai-models",
+    "related_urls": [
+      "https://news.ycombinator.com/item?id=51068225"
+    ],
+    "title": "US bill would require identity checks to download certain AI models",
+    "source": "hackernews",
+    "sent_date": "2026-12-27"
+  },
+  {
+    "url": "https://ytimesy.com/blog/bash-only",
+    "related_urls": [
+      "https://news.ycombinator.com/item?id=51055600"
+    ],
+    "title": "Bash is the only tool a coding agent needs",
+    "source": "hackernews",
+    "sent_date": "2026-12-27"
+  },
+  {
+    "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+    "related_urls": [],
+    "title": "Qwen/Qwen4-35B-A3B",
+    "source": "huggingface",
+    "sent_date": "2026-12-27"
+  },
+  {
+    "url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings",
+    "related_urls": [],
+    "title": "Endings and Beginnings",
+    "source": "rss",
+    "sent_date": "2026-12-27"
+  }
+]

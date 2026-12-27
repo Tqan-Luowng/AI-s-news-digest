@@ -1,0 +1,14 @@
+{
+  "consecutive_failures": {
+    "rss": 0,
+    "rss:OpenAI": 0,
+    "rss:DeepMind": 0,
+    "rss:Hugging Face Blog": 0,
+    "rss:Mistral": 0,
+    "rss:Simon Willison": 0,
+    "hackernews": 0,
+    "huggingface": 0,
+    "github": 0
+  },
+  "last_completed_date": "2026-12-27"
+}
