@@ -250,6 +250,59 @@ def test_watchlist_cap_300_evicts_slowest_but_keeps_configured_watch():
     assert "org/r000" not in snapshots
 
 
+def test_watchlist_prunes_stale_repo_at_13d_span_keeps_12d_and_configured_watch():
+    now = datetime(2026, 12, 28, 0, 0, tzinfo=UTC)
+    cfg = _cfg().model_copy(
+        update={
+            "github": GithubSettings(
+                new_repo_days=30,
+                new_repo_min_stars=100,
+                rising_min_delta=30,
+                watchlist_max=300,
+                topics=["llm"],
+                watch=["pinned/stale"],
+            )
+        }
+    )
+    snapshots: dict[str, list[StarPoint]] = {
+        "stale/13d": [
+            StarPoint(ts=now - timedelta(days=13, hours=1), stars=100),
+            StarPoint(ts=now - timedelta(hours=1), stars=129),
+        ],
+        "young/12d": [
+            StarPoint(ts=now - timedelta(days=12), stars=100),
+            StarPoint(ts=now - timedelta(hours=1), stars=105),
+        ],
+        "growing/13d": [
+            StarPoint(ts=now - timedelta(days=13, hours=1), stars=100),
+            StarPoint(ts=now - timedelta(hours=1), stars=130),
+        ],
+        "pinned/stale": [
+            StarPoint(ts=now - timedelta(days=13, hours=1), stars=100),
+            StarPoint(ts=now - timedelta(hours=1), stars=100),
+        ],
+    }
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        if req.url.path == "/search/repositories":
+            return httpx.Response(
+                200,
+                json={"items": [_repo_payload("org/fresh", 200, now - timedelta(days=2))]},
+            )
+        if req.url.path.startswith("/repos/"):
+            full = req.url.path[len("/repos/") :]
+            stars = snapshots[full][-1].stars
+            return httpx.Response(200, json=_repo_payload(full, stars, now - timedelta(days=30)))
+        return httpx.Response(404)
+
+    result = github.collect(cfg, _mock_http(handler), now, snapshots, sleep=lambda _: None)
+    assert result.statuses[0].state == "ok"
+    assert "stale/13d" not in snapshots
+    assert "young/12d" in snapshots
+    assert "growing/13d" in snapshots
+    assert "pinned/stale" in snapshots
+
+
 def test_repos_from_items():
     items = [
         NewsItem(

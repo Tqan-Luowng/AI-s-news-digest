@@ -159,12 +159,16 @@ def _prune_watchlist(
     configured_watch: set[str],
     watchlist_max: int,
 ) -> None:
-    # Remove repos with negligible growth over a full 14-day window (except configured watch).
+    # Remove repos with negligible growth over a ~14-day window (13d accounts for
+    # Store.save_snapshots pruning >14d and daily cron jitter; configured watch is protected).
     for key in list(snapshots.keys()):
         if key.lower() in configured_watch:
             continue
         growth, span, _ = _growth_in_window(snapshots[key], now_utc)
-        if span >= timedelta(days=_WATCHLIST_PRUNE_DAYS) and growth < _WATCHLIST_MIN_GROWTH:
+        if (
+            span >= timedelta(days=_WATCHLIST_PRUNE_DAYS - 1)
+            and growth < _WATCHLIST_MIN_GROWTH
+        ):
             del snapshots[key]
 
     if len(snapshots) <= watchlist_max:
