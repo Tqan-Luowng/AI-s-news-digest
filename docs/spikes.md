@@ -54,3 +54,17 @@ All exact versions specified in `docs/plan.md` exist on PyPI and installed clean
 
 ### Gemini API (`google-genai==3.12.0`)
 - Live structured-output test with `gemini-3.5-flash-lite` and API choice (`generate_content` vs `interactions`): **unverified — waiting for GEMINI_API_KEY**.
+- Offline implementation (`src/llm.py`) uses `client.models.generate_content(..., config=types.GenerateContentConfig(response_mime_type="application/json", response_schema=schema))` with no sampling parameters (`temperature`, `top_p`, `top_k`). `scripts/llm_smoke.py` is ready for live verification once `GEMINI_API_KEY` is provided.
+
+## 4. Milestone 1 Live Dry-Run (`run --dry-run --no-llm`)
+
+Date: 2026-12-27 (~14:02 UTC / 21:02 VN)  
+Command: `.\.venv\Scripts\python.exe -m src.main run --dry-run --no-llm`  
+Duration: 1m12s · Exit code: `0` · `degraded=False` · Footer: `[GitHub ✓ · HN ✓ · HF ✓ · RSS ✓]`
+
+- **GitHub:** 5 new repos selected (`walidboulanouar/freefall`, `context-dot-dev/blood-browser`, `wrong-nebula/sculta`, `saadkamal/opensky`, `lymvista/DeskDive`). No `/24h` star-rate label shown (expected with no prior `star_snapshots.json` — confirms A2 live).
+- **HN:** 1 story selected (`Frontier AI arrives in laptop-sized open models approximately 11 months later`, `▲ 1,098 · 💬 434`, `Liên quan: HN`).
+- **HF Trending:** 3 models selected (`meta-models/Muse-Glimmer-1.5-30B`, `zai-org/GLM-5.4`, `mistralai/NemoChonk-Nano-95B-A7B-Preview`), labeled `*(chưa tóm tắt bằng AI)*` with no description (expected in `--no-llm` mode).
+- **RSS:** 1 Simon Willison post selected (`Publishing Git repos with a static site generator`). None of the 4 official lab feeds had entries inside the 48h window (latest posts were Dec 21–23, holiday lull), so fallback cleanly filled the 5 news slots.
+- **Minor observation:** In `--no-llm` mode, Simon Willison's `<summary>` repeats the title and includes trailing `Via Lobste.rs Tags: git , open-source` after HTML stripping; full-article LLM summarization removes this.
+- **Data safety:** `data/` remained untouched (`readonly=True`); no webhook URL or API key required.
