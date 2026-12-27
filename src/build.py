@@ -1,17 +1,20 @@
 from __future__ import annotations
 
 import logging
+import socket
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from typing import Any
 
+from src.checks import check_summary, filter_known
 from src.collectors import github, hackernews, huggingface, rss
 from src.config import Secrets, Settings, local_date
+from src.content import fetch_docs
 from src.dedup import drop_sent, merge_duplicates
 from src.health import evaluate, missed_days
 from src.http import Http
-from src.llm import Llm
+from src.llm import Llm, LlmError
 from src.models import (
     CollectResult,
     DigestEntry,
@@ -21,8 +24,9 @@ from src.models import (
     OutboxMessage,
     Source,
     SourceStatus,
+    Summary,
 )
-from src.rank import fallback_selection, rank_items, top_candidates
+from src.rank import apply_quotas, fallback_selection, rank_items, top_candidates
 from src.render import _safe_link_url, render_alert, render_digest, render_notice
 from src.state import Store, digest_done, pending_messages
 
@@ -159,6 +163,114 @@ def _build_outbox_messages(
     return messages
 
 
+def _select_and_summarize_with_llm(
+    candidates: list[NewsItem],
+    history: list[HistoryEntry],
+    run_date: date,
+    cfg: Settings,
+    http: Http,
+    llm: Llm,
+) -> tuple[list[DigestEntry], bool]:
+    llm_failed = False
+    recent_cutoff = run_date - timedelta(days=7)
+    recent_titles = [h.title for h in history if h.sent_date >= recent_cutoff]
+
+    select_failed = False
+    try:
+        selection = llm.select(candidates, recent_titles)
+    except LlmError as exc:
+        logger.warning("LLM select failed, falling back: %s", exc)
+        llm_failed = True
+        select_failed = True
+        selection = fallback_selection(candidates, max_items=cfg.digest.max_items)
+
+    if select_failed:
+        by_id = {item.id: item for item in candidates}
+        selected_items = [by_id[iid] for iid in selection.selected_ids if iid in by_id]
+    else:
+        item_map = {item.id: item.model_copy(deep=True) for item in candidates}
+        already_sent = {iid for iid in selection.already_sent_ids if iid in item_map}
+        merged_out: set[str] = set()
+
+        for cluster in selection.clusters:
+            if cluster.primary_id not in item_map or cluster.primary_id in already_sent:
+                continue
+            primary = item_map[cluster.primary_id]
+            seen_urls = {primary.canonical_url, *primary.related_urls}
+            for mid in cluster.member_ids:
+                if mid == cluster.primary_id or mid not in item_map:
+                    continue
+                member = item_map[mid]
+                for url in (member.canonical_url, *member.related_urls):
+                    if url and url not in seen_urls:
+                        seen_urls.add(url)
+                        primary.related_urls.append(url)
+                merged_out.add(mid)
+
+        excluded = already_sent | merged_out
+        seen_selected: set[str] = set()
+        initial_selected: list[NewsItem] = []
+        for iid in selection.selected_ids:
+            if iid in item_map and iid not in excluded and iid not in seen_selected:
+                seen_selected.add(iid)
+                initial_selected.append(item_map[iid])
+
+        eligible_candidates = [
+            item_map[item.id] for item in candidates if item.id not in excluded
+        ]
+        selected_items = apply_quotas(
+            initial_selected, eligible_candidates, max_items=cfg.digest.max_items
+        )
+
+    if not selected_items:
+        return [], llm_failed
+
+    docs = fetch_docs(selected_items, http, resolver=socket.getaddrinfo)
+    readable_docs = [docs[item.id] for item in selected_items if docs[item.id].readable]
+
+    summary_by_id: dict[str, Summary] = {}
+    summarize_failed = False
+    if readable_docs:
+        try:
+            raw_summaries = llm.summarize(readable_docs)
+            valid_ids = {d.item_id for d in readable_docs}
+            for summary in filter_known(raw_summaries, valid_ids):
+                summary_by_id[summary.item_id] = summary
+        except LlmError as exc:
+            logger.warning("LLM summarize failed, falling back: %s", exc)
+            llm_failed = True
+            summarize_failed = True
+
+    entries: list[DigestEntry] = []
+    for item in selected_items:
+        doc = docs[item.id]
+        if not doc.readable:
+            entries.append(
+                DigestEntry(item=item, summary_vi=None, why_vi=None, ai_summarized=False)
+            )
+        elif summarize_failed or item.id not in summary_by_id:
+            entries.append(
+                DigestEntry(
+                    item=item,
+                    summary_vi=item.description.strip() or None,
+                    why_vi=None,
+                    ai_summarized=False,
+                )
+            )
+        else:
+            checked = check_summary(summary_by_id[item.id], item, doc)
+            entries.append(
+                DigestEntry(
+                    item=item,
+                    summary_vi=checked.summary_vi,
+                    why_vi=checked.why_vi,
+                    ai_summarized=True,
+                )
+            )
+
+    return entries, llm_failed
+
+
 def build(
     cfg: Settings,
     secrets: Secrets,
@@ -171,7 +283,7 @@ def build(
     llm_fallback: bool = False,
     ignore_existing: bool = False,
 ) -> BuildReport:
-    del secrets, llm  # LLM wiring added in Task 16.
+    del secrets
 
     run_date = local_date(now, cfg.timezone)
     existing = store.load_outbox()
@@ -224,25 +336,31 @@ def build(
     store.save_candidates(run_date, ranked)
     store.prune_candidates(run_date, days=30)
 
-    selection = fallback_selection(candidates, max_items=cfg.digest.max_items)
-    by_id = {item.id: item for item in candidates}
-    selected_items = [by_id[iid] for iid in selection.selected_ids if iid in by_id]
-
-    entries = [
-        DigestEntry(
-            item=item,
-            summary_vi=item.description.strip() or None,
-            why_vi=None,
-            ai_summarized=False,
+    effective_llm_fallback = llm_fallback
+    if llm is not None:
+        entries, llm_err = _select_and_summarize_with_llm(
+            candidates, history, run_date, cfg, http, llm
         )
-        for item in selected_items
-    ]
+        effective_llm_fallback = effective_llm_fallback or llm_err
+    else:
+        selection = fallback_selection(candidates, max_items=cfg.digest.max_items)
+        by_id = {item.id: item for item in candidates}
+        selected_items = [by_id[iid] for iid in selection.selected_ids if iid in by_id]
+        entries = [
+            DigestEntry(
+                item=item,
+                summary_vi=item.description.strip() or None,
+                why_vi=None,
+                ai_summarized=False,
+            )
+            for item in selected_items
+        ]
 
     official_feeds = {f.name for f in cfg.rss.feeds if f.official}
     health_report, new_health = evaluate(
         statuses,
         health,
-        llm_fallback=llm_fallback,
+        llm_fallback=effective_llm_fallback,
         official_feeds=official_feeds,
     )
     missed = missed_days(health, run_date)

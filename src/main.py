@@ -10,12 +10,35 @@ from pathlib import Path
 import httpx
 
 from src.build import build
-from src.config import load_secrets, load_settings, local_date
+from src.config import Secrets, Settings, load_secrets, load_settings, local_date
 from src.http import Http, setup_logging
+from src.llm import GeminiLlm, Llm
 from src.models import Outbox
 from src.notifier import Notifier
 from src.send import send_pending
 from src.state import Store
+
+
+def _resolve_llm(
+    cfg: Settings,
+    secrets: Secrets,
+    *,
+    no_llm: bool,
+    dry_run: bool,
+) -> tuple[Llm | None, bool]:
+    if no_llm:
+        return None, False
+    if secrets.gemini_api_key:
+        return (
+            GeminiLlm(
+                secrets.gemini_api_key,
+                cfg.llm.model,
+                cfg.llm.fallback_model,
+            ),
+            False,
+        )
+    # Missing GEMINI_API_KEY on a real run (without --no-llm) degrades the digest.
+    return None, not dry_run
 
 
 def _now() -> datetime:
@@ -137,14 +160,17 @@ def main(
 
     if args.command == "build":
         store = Store(args.data_dir, readonly=False)
+        llm, llm_fallback = _resolve_llm(
+            cfg, secrets, no_llm=args.no_llm, dry_run=False
+        )
         report = build(
             cfg,
             secrets,
             store,
             http,
             now,
-            llm=None,
-            llm_fallback=False,
+            llm=llm,
+            llm_fallback=llm_fallback,
         )
         _write_github_output(eff_env, did_work=not report.skipped)
         return 0
@@ -152,14 +178,17 @@ def main(
     if args.command == "run":
         if args.dry_run:
             store = Store(args.data_dir, readonly=True)
+            llm, llm_fallback = _resolve_llm(
+                cfg, secrets, no_llm=args.no_llm, dry_run=True
+            )
             report = build(
                 cfg,
                 secrets,
                 store,
                 http,
                 now,
-                llm=None,
-                llm_fallback=False,
+                llm=llm,
+                llm_fallback=llm_fallback,
                 ignore_existing=True,
             )
             if report.outbox is not None:
@@ -167,14 +196,17 @@ def main(
             return 0
 
         store = Store(args.data_dir, readonly=False)
+        llm, llm_fallback = _resolve_llm(
+            cfg, secrets, no_llm=args.no_llm, dry_run=False
+        )
         report = build(
             cfg,
             secrets,
             store,
             http,
             now,
-            llm=None,
-            llm_fallback=False,
+            llm=llm,
+            llm_fallback=llm_fallback,
         )
         _write_github_output(eff_env, did_work=not report.skipped)
         if report.skipped:
