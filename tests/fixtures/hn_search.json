@@ -1,0 +1,260 @@
+{
+  "hits": [
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "quantumauditlab"
+        },
+        "title": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "New Collision Attacks on SHA-512 (37- and 38-step practical collisions)"
+        },
+        "url": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "https://eprint.iacr.org/2026/3595"
+        }
+      },
+      "_tags": [
+        "story",
+        "author_quantumauditlab",
+        "story_51072633",
+        "front_page"
+      ],
+      "author": "quantumauditlab",
+      "children": [
+        51072807,
+        51072798,
+        51073232,
+        51073116,
+        51072779,
+        51072855,
+        51072770,
+        51072972,
+        51072744,
+        51072769,
+        51072906,
+        51072666,
+        51073622,
+        51072768,
+        51072638,
+        51072663,
+        51072732,
+        51072752,
+        51072854,
+        51072868
+      ],
+      "created_at": "2026-12-27T11:10:56Z",
+      "created_at_i": 1798369856,
+      "num_comments": 43,
+      "objectID": "51072633",
+      "points": 160,
+      "story_id": 51072633,
+      "title": "New Collision Attacks on SHA-512 (37- and 38-step practical collisions)",
+      "updated_at": "2026-12-27T13:48:37Z",
+      "url": "https://eprint.iacr.org/2026/3595"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "hjun1052"
+        },
+        "title": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "Asahi Linux Progress Linux 7.4"
+        },
+        "url": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "https://asahilinux.org/2026/12/progress-report-7-4/"
+        }
+      },
+      "_tags": [
+        "story",
+        "author_hjun1052",
+        "story_51072336",
+        "front_page"
+      ],
+      "author": "hjun1052",
+      "children": [
+        51073334,
+        51073739,
+        51072730,
+        51073653,
+        51072722,
+        51072590,
+        51072843,
+        51073260,
+        51072706,
+        51072349,
+        51072717,
+        51072895
+      ],
+      "created_at": "2026-12-27T10:13:54Z",
+      "created_at_i": 1798366434,
+      "num_comments": 65,
+      "objectID": "51072336",
+      "points": 147,
+      "story_id": 51072336,
+      "title": "Asahi Linux Progress Linux 7.4",
+      "updated_at": "2026-12-27T13:48:37Z",
+      "url": "https://asahilinux.org/2026/12/progress-report-7-4/"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "DeepLogin"
+        },
+        "title": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "Japan's word of the year is 'gyurareru', a term for losing your job to AI"
+        },
+        "url": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "https://www.nippon.com/en/articles/-/58275"
+        }
+      },
+      "_tags": [
+        "story",
+        "author_DeepLogin",
+        "story_51072023",
+        "front_page"
+      ],
+      "author": "DeepLogin",
+      "children": [
+        51073473,
+        51072436,
+        51072058,
+        51072470,
+        51073357,
+        51073004,
+        51072772,
+        51072534,
+        51073553,
+        51073043,
+        51072294,
+        51072234,
+        51073302,
+        51072668,
+        51072415,
+        51072496,
+        51072957,
+        51072210,
+        51072694
+      ],
+      "created_at": "2026-12-27T09:16:39Z",
+      "created_at_i": 1798362999,
+      "num_comments": 143,
+      "objectID": "51072023",
+      "points": 211,
+      "story_id": 51072023,
+      "title": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
+      "updated_at": "2026-12-27T13:48:37Z",
+      "url": "https://www.nippon.com/en/articles/-/58275"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "ksec"
+        },
+        "title": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "Dav1d 1.6.0 Concorde"
+        },
+        "url": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "https://jbkempf.com/blog/2026/dav1d-1.6.0/"
+        }
+      },
+      "_tags": [
+        "story",
+        "author_ksec",
+        "story_51071146",
+        "front_page"
+      ],
+      "author": "ksec",
+      "children": [
+        51072551,
+        51071625,
+        51072831,
+        51071902,
+        51072963,
+        51071393,
+        51072647,
+        51072935,
+        51073634,
+        51071845,
+        51071586
+      ],
+      "created_at": "2026-12-27T06:48:48Z",
+      "created_at_i": 1798354128,
+      "num_comments": 38,
+      "objectID": "51071146",
+      "points": 178,
+      "story_id": 51071146,
+      "title": "Dav1d 1.6.0 Concorde",
+      "updated_at": "2026-12-27T13:48:37Z",
+      "url": "https://jbkempf.com/blog/2026/dav1d-1.6.0/"
+    },
+    {
+      "_highlightResult": {
+        "author": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "JDDunn9"
+        },
+        "title": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "WorldFlow – Large-scale Text-to-Video Generation in Representation Space"
+        },
+        "url": {
+          "matchLevel": "none",
+          "matchedWords": [],
+          "value": "https://tianxingwu.github.io/pages/WorldFlow/"
+        }
+      },
+      "_tags": [
+        "story",
+        "author_JDDunn9",
+        "story_51070392",
+        "front_page"
+      ],
+      "author": "JDDunn9",
+      "children": [
+        51072733,
+        51070722,
+        51071618,
+        51070707,
+        51071731
+      ],
+      "created_at": "2026-12-27T04:36:46Z",
+      "created_at_i": 1798346206,
+      "num_comments": 10,
+      "objectID": "51070392",
+      "points": 92,
+      "story_id": 51070392,
+      "title": "WorldFlow – Large-scale Text-to-Video Generation in Representation Space",
+      "updated_at": "2026-12-27T13:48:37Z",
+      "url": "https://tianxingwu.github.io/pages/WorldFlow/"
+    }
+  ],
+  "nbHits": 211878,
+  "page": 0,
+  "hitsPerPage": 5,
+  "query": ""
+}
