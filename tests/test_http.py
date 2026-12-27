@@ -1,3 +1,4 @@
+import gzip
 import logging
 
 import httpx
@@ -132,6 +133,28 @@ def test_max_bytes():
     http = Http(transport=httpx.MockTransport(handler), sleep=lambda _: None)
     with pytest.raises(HttpError, match="too large"):
         http.get("https://example.com/huge", max_bytes=2_000_000)
+
+
+def test_max_bytes_gzip_not_double_decompressed():
+    plain = "Hello real compressed web content! " * 20
+    compressed = gzip.compress(plain.encode("utf-8"))
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(
+            200,
+            headers={
+                "Content-Type": "text/plain; charset=utf-8",
+                "Content-Encoding": "gzip",
+                "Content-Length": str(len(compressed)),
+            },
+            content=compressed,
+        )
+
+    http = Http(transport=httpx.MockTransport(handler), sleep=lambda _: None)
+    resp = http.get("https://example.com/gz", max_bytes=2_000_000)
+    assert resp.text == plain
+    assert "content-encoding" not in {k.lower() for k in resp.headers.keys()}
+    assert "content-length" not in {k.lower() for k in resp.headers.keys()}
 
 
 def test_post_429_retry_after_body():

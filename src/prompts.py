@@ -79,7 +79,7 @@ def build_summary_prompt(docs: list[ContentDoc]) -> str:
         "- KHÔNG thêm URL, link markdown, hay mention (@everyone, @here, v.v.).",
         "- KHÔNG bịa số liệu hay chi tiết ngoài nội dung được cung cấp.",
         "- summary_vi: tối đa 220 ký tự (1–2 câu).",
-        "- why_vi: tối đa 140 ký tự. Nếu không đủ căn cứ rõ ràng từ nội dung, đặt why_vi = null.",
+        "- why_vi: tối đa 140 ký tự — nêu giá trị kỹ thuật hoặc bài học thực tế cho AI Engineer / Software Engineer (ví dụ: hiệu năng, chi phí, ứng dụng, giới hạn), bám sát nội dung đã cung cấp. TUYỆT ĐỐI KHÔNG viết bình luận meta về chất lượng tài liệu, bản tóm tắt hay trích dẫn (ví dụ: \"cung cấp mô tả chính xác\", \"tóm tắt ngắn gọn\"). Nếu tài liệu không nêu rõ giá trị thực tế nào, đặt why_vi = null.",
         "- evidence_quote: trích nguyên văn ít nhất 20 ký tự từ nội dung tài liệu để chứng minh cho nhận định.",
         "- Giữ nguyên item_id chính xác cho từng bản ghi.",
         "",

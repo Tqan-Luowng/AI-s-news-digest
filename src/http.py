@@ -165,9 +165,16 @@ class Http:
                 if total > max_bytes:
                     raise self._error(f"Response too large for {url}")
                 chunks.append(chunk)
+            clean_headers = httpx.Headers(
+                [
+                    (k, v)
+                    for k, v in resp.headers.multi_items()
+                    if k.lower() not in {"content-encoding", "content-length"}
+                ]
+            )
             return httpx.Response(
                 status_code=resp.status_code,
-                headers=resp.headers,
+                headers=clean_headers,
                 content=b"".join(chunks),
                 request=resp.request,
             )

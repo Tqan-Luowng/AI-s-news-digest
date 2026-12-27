@@ -172,6 +172,35 @@ def test_forced_official_lab_does_not_pull_sent_or_merged_item(tmp_path):
     assert digest_ids == ["hn1"]
 
 
+def test_sent_cluster_primary_excludes_members(tmp_path):
+    now = datetime(2026, 12, 27, 22, 17, tzinfo=UTC)
+    items = [
+        _item("lab_old", pool="lab", source="rss", category="news", is_official=True, score=10.0),
+        _item("lab_member", pool="lab", source="rss", category="news", is_official=True, score=9.0),
+        _item("hn_keep", pool="hn", source="hackernews", category="news", score=8.0),
+    ]
+
+    def col(cfg, http, dt):
+        return CollectResult(
+            items=items,
+            statuses=[SourceStatus(source="rss", state="ok", feeds={"OpenAI": "ok"})],
+        )
+
+    llm = _FakeLlm(
+        selection=Selection(
+            selected_ids=["hn_keep"],
+            clusters=[Cluster(primary_id="lab_old", member_ids=["lab_old", "lab_member"])],
+            already_sent_ids=["lab_old"],
+        ),
+        summaries=[],
+    )
+    store = Store(tmp_path / "data")
+    report = build(_cfg(), load_secrets({}), store, _mock_content_http(), now, llm=llm, collectors=[col])
+    assert report.outbox is not None
+    digest_ids = [iid for m in report.outbox.messages if m.kind == "digest" for iid in m.item_ids]
+    assert digest_ids == ["hn_keep"]
+
+
 def test_cluster_merges_related_urls_into_primary_and_history_stores_them(tmp_path):
     now = datetime(2026, 12, 27, 22, 17, tzinfo=UTC)
     lab = _item(

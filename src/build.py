@@ -193,7 +193,12 @@ def _select_and_summarize_with_llm(
         merged_out: set[str] = set()
 
         for cluster in selection.clusters:
-            if cluster.primary_id not in item_map or cluster.primary_id in already_sent:
+            if cluster.primary_id not in item_map:
+                continue
+            if cluster.primary_id in already_sent:
+                for mid in cluster.member_ids:
+                    if mid in item_map:
+                        merged_out.add(mid)
                 continue
             primary = item_map[cluster.primary_id]
             seen_urls = {primary.canonical_url, *primary.related_urls}

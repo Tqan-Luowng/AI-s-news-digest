@@ -157,6 +157,15 @@ def test_summary_prompt_wraps_content_as_data():
     assert "why_vi" in prompt
 
 
+def test_summary_prompt_forbids_meta_commentary_in_why_vi():
+    prompt = build_summary_prompt([_doc("a", "Some technical content")])
+    lower = prompt.lower()
+    assert "ai engineer" in lower or "software engineer" in lower
+    assert "bình luận" in lower or "meta" in lower
+    assert "không viết" in lower or "tuyệt đối không" in lower
+    assert "null" in lower
+
+
 def test_no_sampling_params_passed():
     client = _FakeClient(
         ['{"selected_ids": ["a"], "clusters": [], "already_sent_ids": []}']
