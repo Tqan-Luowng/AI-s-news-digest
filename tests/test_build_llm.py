@@ -621,3 +621,68 @@ def test_more_keeps_today_in_drop_sent_and_recent_titles(tmp_path):
     sent_candidates, recent_titles = llm.select_calls[0]
     assert [c.id for c in sent_candidates] == ["fresh_item"]
     assert "Today Sent Title" in recent_titles
+
+
+def test_rebuild_llm_error_sends_alert_only_no_english_no_history(tmp_path):
+    now = datetime(2026, 12, 28, 3, 0, tzinfo=UTC)
+    today = date(2026, 12, 28)
+    item = _item("r1", url="https://example.com/a", pool="lab", source="rss", category="news", is_official=True)
+
+    def col(cfg, http, dt):
+        return CollectResult(items=[item], statuses=[SourceStatus(source="rss", state="ok", feeds={"OpenAI": "ok"})])
+
+    for llm_case in (
+        _FakeLlm(selection=LlmError("select failed"), summaries=[]),
+        _FakeLlm(selection=Selection(selected_ids=["r1"]), summaries=LlmError("summarize failed")),
+    ):
+        store = Store(tmp_path / f"d-{id(llm_case)}")
+        store.save_health(Health(last_completed_date=today))
+        rep = build(
+            _cfg(),
+            load_secrets({}),
+            store,
+            _mock_content_http(),
+            now,
+            llm=llm_case,
+            collectors=[col],
+            mode="rebuild",
+            request_id="run-rebuild-fail",
+        )
+        assert rep.outbox is not None
+        assert rep.outbox.degraded is True
+        assert len(rep.outbox.messages) == 1
+        assert rep.outbox.messages[0].kind == "alert"
+        assert rep.outbox.messages[0].item_ids == []
+        assert rep.outbox.messages[0].history == []
+
+
+def test_more_missing_gemini_key_real_run_alert_only(tmp_path, monkeypatch):
+    now = datetime(2026, 12, 28, 5, 0, tzinfo=UTC)
+    today = date(2026, 12, 28)
+    monkeypatch.setattr(main_mod, "_now", lambda: now)
+    data_dir = tmp_path / "data"
+    store = Store(data_dir)
+    store.save_health(Health(last_completed_date=today))
+
+    hn_json = Path("tests/fixtures/hn_search.json").read_text(encoding="utf-8")
+    rss_xml = Path("tests/fixtures/rss_simon.atom").read_text(encoding="utf-8")
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if "algolia.com" in request.url.host:
+            return httpx.Response(200, text=hn_json, headers={"Content-Type": "application/json"})
+        return httpx.Response(200, text=rss_xml, headers={"Content-Type": "application/xml"})
+
+    code = main_mod.main(
+        ["build", "--mode", "more", "--data-dir", str(data_dir)],
+        env={},  # NO GEMINI_API_KEY and NO --no-llm
+        transport=httpx.MockTransport(handler),
+    )
+    assert code == 0
+    outbox = store.load_outbox()
+    assert outbox is not None
+    assert outbox.mode == "more"
+    assert outbox.degraded is True
+    assert len(outbox.messages) == 1
+    assert outbox.messages[0].kind == "alert"
+    assert outbox.messages[0].item_ids == []
+    assert outbox.messages[0].history == []

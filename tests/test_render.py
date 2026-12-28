@@ -237,3 +237,46 @@ def test_alert_payload() -> None:
     assert "GitHub lỗi" in emb["description"]
     assert "@everyone" not in emb["description"]
     assert "`x`" not in emb["description"]
+
+
+def test_render_digest_rebuild_titles() -> None:
+    entries = [
+        _entry("r1", category="repo"),
+        _entry("n1", category="news", url="https://example.com/n1"),
+    ]
+    payloads = render_digest(
+        entries, _statuses(), now=NOW, tz="Asia/Ho_Chi_Minh", missed_days=0, mode="rebuild"
+    )
+    titles = [e["title"] for p in payloads for e in p["embeds"]]
+    assert titles == [
+        "Bản làm lại · Repo GitHub · 28/12/2026",
+        "Bản làm lại · Model & tin AI · 28/12/2026",
+    ]
+
+
+def test_render_digest_more_title() -> None:
+    entries = [_entry("n1", category="news", url="https://example.com/n1")]
+    payloads = render_digest(
+        entries,
+        [SourceStatus(source="hackernews", state="ok"), SourceStatus(source="rss", state="ok")],
+        now=NOW,
+        tz="Asia/Ho_Chi_Minh",
+        missed_days=0,
+        mode="more",
+    )
+    assert len(payloads) == 1
+    assert payloads[0]["embeds"][0]["title"] == "Đọc thêm · 28/12/2026"
+    assert payloads[0]["embeds"][0]["footer"]["text"] == "HN ✓ · RSS ✓"
+
+
+def test_render_notice_more_copy() -> None:
+    notice = render_notice(
+        [SourceStatus(source="hackernews", state="ok"), SourceStatus(source="rss", state="ok")],
+        now=NOW,
+        tz="Asia/Ho_Chi_Minh",
+        missed_days=0,
+        mode="more",
+    )
+    emb = notice["embeds"][0]
+    assert emb["title"] == "Đọc thêm · 28/12/2026"
+    assert emb["description"] == "Hết bài mới đáng đọc."

@@ -604,3 +604,40 @@ def test_more_with_no_candidates_creates_exhausted_notice_and_green(tmp_path):
     assert msg.kind == "notice"
     desc = msg.payload["embeds"][0]["description"]
     assert "Hết bài mới đáng đọc" in desc
+
+
+def test_rebuild_and_more_do_not_write_health_candidates_snapshots(tmp_path):
+    now = datetime(2026, 12, 28, 5, 0, tzinfo=UTC)
+    day = date(2026, 12, 28)
+    data_dir = tmp_path / "data"
+    store = Store(data_dir)
+    store.save_health(Health(consecutive_failures={"github": 2}, last_completed_date=day))
+    store.save_candidates(day, [_item("orig", pool="lab", source="rss", category="news")])
+    from src.models import StarPoint
+    store.save_snapshots({"org/repo": [StarPoint(ts=now - timedelta(hours=24), stars=500)]}, now)
+
+    health_before = (data_dir / "health.json").read_bytes()
+    snaps_before = (data_dir / "star_snapshots.json").read_bytes()
+    cands_before = (data_dir / "candidates" / "2026-12-28.json").read_bytes()
+
+    def rss_err(cfg, http, dt):
+        return CollectResult(
+            items=[],
+            statuses=[SourceStatus(source="rss", state="error", feeds={"OpenAI": "error"})],
+        )
+
+    for mode in ("rebuild", "more"):
+        build(
+            _cfg(),
+            load_secrets({}),
+            store,
+            _http(),
+            now,
+            llm=None,
+            collectors=[rss_err],
+            mode=mode,  # type: ignore[arg-type]
+            request_id=f"run-{mode}",
+        )
+        assert (data_dir / "health.json").read_bytes() == health_before
+        assert (data_dir / "star_snapshots.json").read_bytes() == snaps_before
+        assert (data_dir / "candidates" / "2026-12-28.json").read_bytes() == cands_before

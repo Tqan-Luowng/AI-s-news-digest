@@ -245,32 +245,41 @@ def render_digest(
     now: datetime,
     tz: str,
     missed_days: int,
+    mode: RunMode = "daily",
 ) -> list[dict]:
     """Render digest entries into Discord webhook payloads respecting size limits."""
     if not entries:
-        return [render_notice(statuses, now=now, tz=tz, missed_days=missed_days)]
+        return [
+            render_notice(
+                statuses, now=now, tz=tz, missed_days=missed_days, mode=mode
+            )
+        ]
 
     date_str = local_date(now, tz).strftime("%d/%m/%Y")
+    footer_text = health_footer(statuses, missed_days)
+
+    if mode == "more":
+        embeds = _section_embeds(
+            entries,
+            base_title=f"Đọc thêm · {date_str}",
+            color=COLOR_NEWS,
+        )
+        return _pack_messages(embeds, footer_text)
+
     repo_entries = [e for e in entries if e.item.category == "repo"]
     news_entries = [e for e in entries if e.item.category != "repo"]
 
-    embeds: list[dict] = []
-    embeds.extend(
-        _section_embeds(
-            repo_entries,
-            base_title=f"Repo GitHub nổi bật · {date_str}",
-            color=COLOR_REPO,
-        )
-    )
-    embeds.extend(
-        _section_embeds(
-            news_entries,
-            base_title=f"Model & tin AI nổi bật · {date_str}",
-            color=COLOR_NEWS,
-        )
-    )
+    if mode == "rebuild":
+        repo_title = f"Bản làm lại · Repo GitHub · {date_str}"
+        news_title = f"Bản làm lại · Model & tin AI · {date_str}"
+    else:
+        repo_title = f"Repo GitHub nổi bật · {date_str}"
+        news_title = f"Model & tin AI nổi bật · {date_str}"
 
-    footer_text = health_footer(statuses, missed_days)
+    embeds: list[dict] = []
+    embeds.extend(_section_embeds(repo_entries, base_title=repo_title, color=COLOR_REPO))
+    embeds.extend(_section_embeds(news_entries, base_title=news_title, color=COLOR_NEWS))
+
     return _pack_messages(embeds, footer_text)
 
 

@@ -124,6 +124,7 @@ def _build_outbox_messages(
     run_date: date,
     missed: int,
     mode: RunMode = "daily",
+    alert_only: bool = False,
 ) -> list[OutboxMessage]:
     messages: list[OutboxMessage] = []
     idx = 0
@@ -140,6 +141,19 @@ def _build_outbox_messages(
         )
         idx += 1
 
+    if alert_only:
+        if not messages:
+            messages.append(
+                OutboxMessage(
+                    index=0,
+                    kind="alert",
+                    payload=render_alert(["LLM gặp sự cố; hủy bản tin thủ công."]),
+                    item_ids=[],
+                    history=[],
+                )
+            )
+        return messages
+
     if not entries:
         messages.append(
             OutboxMessage(
@@ -154,7 +168,9 @@ def _build_outbox_messages(
         )
         return messages
 
-    payloads = render_digest(entries, statuses, now=now, tz=tz, missed_days=missed)
+    payloads = render_digest(
+        entries, statuses, now=now, tz=tz, missed_days=missed, mode=mode
+    )
     remaining = list(entries)
     for pos, payload in enumerate(payloads):
         matched, remaining = _match_entries_for_payload(payload, remaining)
@@ -183,6 +199,8 @@ def _select_and_summarize_with_llm(
     http: Http,
     llm: Llm,
     quota: Quota,
+    *,
+    allow_fallback: bool = True,
 ) -> tuple[list[DigestEntry], bool]:
     llm_failed = False
     recent_cutoff = run_date - timedelta(days=7)
@@ -193,6 +211,8 @@ def _select_and_summarize_with_llm(
         selection = llm.select(candidates, recent_titles, quota=quota)
     except LlmError as exc:
         logger.warning("LLM select failed, falling back: %s", exc)
+        if not allow_fallback:
+            return [], True
         llm_failed = True
         select_failed = True
         selection = fallback_selection(candidates, quota=quota)
@@ -447,16 +467,26 @@ def build(
     ranked = rank_items(fresh)
     candidates = top_candidates(ranked)
 
-    store.save_candidates(run_date, ranked)
-    store.prune_candidates(run_date, days=30)
+    if effective_mode == "daily":
+        store.save_candidates(run_date, ranked)
+        store.prune_candidates(run_date, days=30)
 
     quota = quota_for_mode(effective_mode, cfg)
     effective_llm_fallback = llm_fallback
     if llm is not None:
         entries, llm_err = _select_and_summarize_with_llm(
-            candidates, dedup_history, run_date, cfg, http, llm, quota
+            candidates,
+            dedup_history,
+            run_date,
+            cfg,
+            http,
+            llm,
+            quota,
+            allow_fallback=(effective_mode == "daily"),
         )
         effective_llm_fallback = effective_llm_fallback or llm_err
+    elif effective_mode in ("rebuild", "more") and effective_llm_fallback:
+        entries = []
     else:
         selection = fallback_selection(candidates, quota=quota)
         by_id = {item.id: item for item in candidates}
@@ -479,6 +509,7 @@ def build(
         official_feeds=official_feeds,
     )
     missed = missed_days(health, run_date)
+    alert_only = effective_mode in ("rebuild", "more") and effective_llm_fallback
 
     messages = _build_outbox_messages(
         entries,
@@ -489,6 +520,7 @@ def build(
         run_date=run_date,
         missed=missed,
         mode=effective_mode,
+        alert_only=alert_only,
     )
     outbox = Outbox(
         run_date=run_date,
@@ -499,9 +531,10 @@ def build(
         request_id=request_id,
     )
 
-    store.save_health(new_health)
     store.save_outbox(outbox)
-    if snapshots_dirty:
-        store.save_snapshots(snapshots, now)
+    if effective_mode == "daily":
+        store.save_health(new_health)
+        if snapshots_dirty:
+            store.save_snapshots(snapshots, now)
 
     return BuildReport(skipped=False, resumed=False, outbox=outbox, statuses=statuses)
