@@ -1,10 +1,10 @@
 from datetime import UTC, date, datetime
 from pathlib import Path
 
-from src.build import build
+from src.build import build, decide_action
 from src.config import load_secrets, load_settings
 from src.http import Http
-from src.models import CollectResult, NewsItem, Outbox, OutboxMessage, SourceStatus
+from src.models import CollectResult, Health, NewsItem, Outbox, OutboxMessage, SourceStatus
 from src.state import Store
 
 
@@ -231,3 +231,256 @@ def test_no_items_creates_notice_message(tmp_path):
     assert report.outbox.degraded is False
     assert len(report.outbox.messages) == 1
     assert report.outbox.messages[0].kind == "notice"
+
+
+def _outbox(
+    run_date: date,
+    *,
+    mode: str = "daily",
+    request_id: str | None = None,
+    status: str = "sent",
+) -> Outbox:
+    return Outbox(
+        run_date=run_date,
+        mode=mode,  # type: ignore[arg-type]
+        request_id=request_id,
+        messages=[
+            OutboxMessage(
+                index=0,
+                kind="digest",
+                payload={"embeds": [], "allowed_mentions": {"parse": []}},
+                item_ids=["a"],
+                history=[],
+                status=status,  # type: ignore[arg-type]
+            )
+        ],
+    )
+
+
+def test_same_request_id_pending_resumes():
+    day = date(2026, 12, 28)
+    existing = _outbox(day, mode="more", request_id="run-42", status="pending")
+    action, eff = decide_action(
+        mode="more",
+        request_id="run-42",
+        existing=existing,
+        health=Health(last_completed_date=day),
+        run_date=day,
+    )
+    assert (action, eff) == ("resume", "more")
+
+
+def test_same_request_id_done_skips():
+    day = date(2026, 12, 28)
+    existing = _outbox(day, mode="more", request_id="run-42", status="sent")
+    action, eff = decide_action(
+        mode="more",
+        request_id="run-42",
+        existing=existing,
+        health=Health(last_completed_date=day),
+        run_date=day,
+    )
+    assert (action, eff) == ("skip", "more")
+
+
+def test_none_request_id_never_matches_none():
+    day = date(2026, 12, 28)
+    existing = _outbox(day, mode="more", request_id=None, status="sent")
+    action, eff = decide_action(
+        mode="more",
+        request_id=None,
+        existing=existing,
+        health=Health(last_completed_date=day),
+        run_date=day,
+    )
+    assert (action, eff) == ("build", "more")
+
+
+def test_rebuild_before_daily_converts_to_daily():
+    day = date(2026, 12, 28)
+    action, eff = decide_action(
+        mode="rebuild",
+        request_id="run-10",
+        existing=None,
+        health=Health(last_completed_date=date(2026, 12, 27)),
+        run_date=day,
+    )
+    assert (action, eff) == ("build", "daily")
+
+
+def test_more_before_daily_converts_to_daily_and_cron_does_not_lose_daily(tmp_path):
+    early_now = datetime(2026, 12, 27, 21, 0, tzinfo=UTC)  # 04:00 VN on 2026-12-28
+    cron_now = datetime(2026, 12, 27, 22, 17, tzinfo=UTC)  # 05:17 VN on 2026-12-28
+    day = date(2026, 12, 28)
+    store = Store(tmp_path / "data")
+
+    def rss_ok(cfg, http, dt):
+        return CollectResult(
+            items=[_item("r1", pool="lab", source="rss", category="news", is_official=True)],
+            statuses=[SourceStatus(source="rss", state="ok", feeds={"OpenAI": "ok"})],
+        )
+
+    rep_early = build(
+        _cfg(),
+        load_secrets({}),
+        store,
+        _http(),
+        early_now,
+        llm=None,
+        collectors=[rss_ok],
+        mode="more",
+        request_id="run-early",
+    )
+    assert rep_early.outbox is not None
+    assert rep_early.outbox.mode == "daily"
+
+    # Case 1: still pending at 05:17 -> cron resumes the full daily outbox
+    rep_cron_resume = build(
+        _cfg(),
+        load_secrets({}),
+        store,
+        _http(),
+        cron_now,
+        llm=None,
+        collectors=[rss_ok],
+        mode="daily",
+        request_id="run-cron-1",
+    )
+    assert rep_cron_resume.resumed is True
+    assert rep_cron_resume.skipped is False
+
+    # Case 2: once sent and last_completed_date recorded -> cron skips
+    rep_early.outbox.messages[0].status = "sent"
+    rep_early.outbox.messages[0].sent_at = early_now
+    store.save_outbox(rep_early.outbox)
+    store.save_health(Health(last_completed_date=day))
+
+    rep_cron_skip = build(
+        _cfg(),
+        load_secrets({}),
+        store,
+        _http(),
+        cron_now,
+        llm=None,
+        collectors=[rss_ok],
+        mode="daily",
+        request_id="run-cron-2",
+    )
+    assert rep_cron_skip.skipped is True
+
+
+def test_rebuild_after_daily_builds_fresh_and_replaces_outbox(tmp_path):
+    now = datetime(2026, 12, 28, 3, 0, tzinfo=UTC)
+    day = date(2026, 12, 28)
+    store = Store(tmp_path / "data")
+    store.save_health(Health(last_completed_date=day))
+    store.save_outbox(_outbox(day, mode="daily", request_id="run-daily", status="sent"))
+
+    def rss_ok(cfg, http, dt):
+        return CollectResult(
+            items=[_item("r2", pool="lab", source="rss", category="news", is_official=True)],
+            statuses=[SourceStatus(source="rss", state="ok", feeds={"OpenAI": "ok"})],
+        )
+
+    rep = build(
+        _cfg(),
+        load_secrets({}),
+        store,
+        _http(),
+        now,
+        llm=None,
+        collectors=[rss_ok],
+        mode="rebuild",
+        request_id="run-rebuild",
+    )
+    assert rep.skipped is False
+    assert rep.resumed is False
+    assert rep.outbox is not None
+    assert rep.outbox.mode == "rebuild"
+    assert rep.outbox.request_id == "run-rebuild"
+
+
+def test_more_with_pending_resumes_instead_of_rebuilding():
+    day = date(2026, 12, 28)
+    existing = _outbox(day, mode="more", request_id="run-old", status="pending")
+    action, eff = decide_action(
+        mode="more",
+        request_id="run-new",
+        existing=existing,
+        health=Health(last_completed_date=day),
+        run_date=day,
+    )
+    assert (action, eff) == ("resume", "more")
+
+
+def test_more_after_daily_builds_new_more_outbox():
+    day = date(2026, 12, 28)
+    existing = _outbox(day, mode="daily", request_id="run-daily", status="sent")
+    action, eff = decide_action(
+        mode="more",
+        request_id="run-more",
+        existing=existing,
+        health=Health(last_completed_date=day),
+        run_date=day,
+    )
+    assert (action, eff) == ("build", "more")
+
+
+def test_daily_skips_when_last_completed_even_if_more_pending():
+    day = date(2026, 12, 28)
+    existing = _outbox(day, mode="more", request_id="run-more", status="pending")
+    action, eff = decide_action(
+        mode="daily",
+        request_id="run-cron",
+        existing=existing,
+        health=Health(last_completed_date=day),
+        run_date=day,
+    )
+    assert (action, eff) == ("skip", "daily")
+
+
+def test_daily_resumes_own_pending_outbox():
+    day = date(2026, 12, 28)
+    existing = _outbox(day, mode="daily", request_id="run-1", status="pending")
+    action, eff = decide_action(
+        mode="daily",
+        request_id="run-2",
+        existing=existing,
+        health=Health(last_completed_date=date(2026, 12, 27)),
+        run_date=day,
+    )
+    assert (action, eff) == ("resume", "daily")
+
+
+def test_dry_run_ignores_existing_in_all_modes(tmp_path):
+    now = datetime(2026, 12, 28, 3, 0, tzinfo=UTC)
+    day = date(2026, 12, 28)
+    store = Store(tmp_path / "data", readonly=True)
+    # Write state with writable store first
+    wstore = Store(tmp_path / "data")
+    wstore.save_health(Health(last_completed_date=day))
+    wstore.save_outbox(_outbox(day, mode="more", request_id="run-same", status="sent"))
+
+    def rss_ok(cfg, http, dt):
+        return CollectResult(
+            items=[_item("r1", pool="lab", source="rss", category="news", is_official=True)],
+            statuses=[SourceStatus(source="rss", state="ok", feeds={"OpenAI": "ok"})],
+        )
+
+    for mode in ("daily", "rebuild", "more"):
+        rep = build(
+            _cfg(),
+            load_secrets({}),
+            store,
+            _http(),
+            now,
+            llm=None,
+            collectors=[rss_ok],
+            ignore_existing=True,
+            mode=mode,  # type: ignore[arg-type]
+            request_id="run-same",
+        )
+        assert rep.skipped is False
+        assert rep.resumed is False
+        assert rep.outbox is not None
+        assert rep.outbox.mode == mode

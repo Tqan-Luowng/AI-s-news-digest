@@ -5,7 +5,7 @@ import socket
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
-from typing import Any
+from typing import Any, Literal
 
 from src.checks import check_summary, filter_known
 from src.collectors import github, hackernews, huggingface, rss
@@ -18,6 +18,7 @@ from src.llm import Llm, LlmError
 from src.models import (
     CollectResult,
     DigestEntry,
+    Health,
     HistoryEntry,
     NewsItem,
     Outbox,
@@ -277,6 +278,60 @@ def _select_and_summarize_with_llm(
     return entries, llm_failed
 
 
+def decide_action(
+    *,
+    mode: RunMode,
+    request_id: str | None,
+    existing: Outbox | None,
+    health: Health,
+    run_date: date,
+) -> tuple[Literal["skip", "resume", "build"], RunMode]:
+    """Decide skip/resume/build and effective RunMode from today's outbox and health."""
+    same_request = bool(
+        request_id
+        and existing is not None
+        and existing.run_date == run_date
+        and existing.request_id == request_id
+    )
+    if same_request and existing is not None:
+        if pending_messages(existing, run_date):
+            return ("resume", existing.mode)
+        if digest_done(existing, run_date):
+            return ("skip", existing.mode)
+
+    daily_completed = health.last_completed_date == run_date
+    same_day_daily = (
+        existing is not None
+        and existing.run_date == run_date
+        and existing.mode == "daily"
+    )
+
+    if mode in ("rebuild", "more") and not daily_completed:
+        if same_day_daily and pending_messages(existing, run_date):
+            return ("resume", "daily")
+        if same_day_daily and digest_done(existing, run_date):
+            return ("skip", "daily")
+        return ("build", "daily")
+
+    if mode == "rebuild":
+        return ("build", "rebuild")
+
+    if mode == "more":
+        if pending_messages(existing, run_date):
+            assert existing is not None
+            return ("resume", existing.mode)
+        return ("build", "more")
+
+    # mode == "daily"
+    if daily_completed:
+        return ("skip", "daily")
+    if same_day_daily and digest_done(existing, run_date):
+        return ("skip", "daily")
+    if same_day_daily and pending_messages(existing, run_date):
+        return ("resume", "daily")
+    return ("build", "daily")
+
+
 def build(
     cfg: Settings,
     secrets: Secrets,
@@ -295,15 +350,24 @@ def build(
 
     run_date = local_date(now, cfg.timezone)
     existing = store.load_outbox()
+    health = store.load_health()
 
-    if not ignore_existing:
-        if digest_done(existing, run_date):
+    if ignore_existing:
+        effective_mode: RunMode = mode
+    else:
+        action, effective_mode = decide_action(
+            mode=mode,
+            request_id=request_id,
+            existing=existing,
+            health=health,
+            run_date=run_date,
+        )
+        if action == "skip":
             return BuildReport(skipped=True, resumed=False, outbox=existing, statuses=[])
-        if pending_messages(existing, run_date):
+        if action == "resume":
             return BuildReport(skipped=False, resumed=True, outbox=existing, statuses=[])
 
     history = store.load_history()
-    health = store.load_health()
     snapshots = store.load_snapshots()
     snapshots_dirty = False
 
@@ -387,7 +451,7 @@ def build(
         degraded=health_report.degraded,
         reasons=health_report.reasons,
         messages=messages,
-        mode=mode,
+        mode=effective_mode,
         request_id=request_id,
     )
 
