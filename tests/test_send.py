@@ -216,3 +216,98 @@ def test_a10_error_and_log_never_contain_webhook(tmp_path: Path, caplog: pytest.
     assert "super-secret-token" not in report.error
     assert WEBHOOK not in caplog.text
     assert "super-secret-token" not in caplog.text
+
+
+def test_send_upserts_history_on_same_url_and_date(tmp_path: Path) -> None:
+    store = Store(tmp_path)
+    store.save_history(
+        [
+            HistoryEntry(
+                url="https://example.com/a",
+                related_urls=["https://news.ycombinator.com/item?id=1"],
+                title="Old Title",
+                source="hackernews",
+                sent_date=TODAY,
+            )
+        ],
+        NOW,
+    )
+    msg = OutboxMessage(
+        index=0,
+        kind="digest",
+        payload={"embeds": [{"title": "Rebuild", "description": "Body"}], "allowed_mentions": {"parse": []}},
+        item_ids=["a"],
+        history=[
+            HistoryEntry(
+                url="https://example.com/a",
+                related_urls=["https://huggingface.co/org/model"],
+                title="Updated Title",
+                source="rss",
+                sent_date=TODAY,
+            )
+        ],
+        status="pending",
+    )
+    store.save_outbox(Outbox(run_date=TODAY, mode="rebuild", messages=[msg]))
+
+    http = Http(
+        secrets=[WEBHOOK],
+        transport=httpx.MockTransport(lambda req: httpx.Response(200, json={"id": "1"})),
+        sleep=lambda _: None,
+    )
+    report = send_pending(store, Notifier(WEBHOOK, http), TODAY, NOW)
+    assert report == SendReport(sent=1, failed=False, error=None)
+
+    saved = store.load_history()
+    assert len(saved) == 1
+    assert saved[0].url == "https://example.com/a"
+    assert saved[0].title == "Updated Title"
+    assert saved[0].related_urls == [
+        "https://news.ycombinator.com/item?id=1",
+        "https://huggingface.co/org/model",
+    ]
+
+
+def test_send_keeps_same_url_on_different_dates(tmp_path: Path) -> None:
+    store = Store(tmp_path)
+    yesterday = date(2026, 12, 27)
+    store.save_history(
+        [
+            HistoryEntry(
+                url="https://example.com/0",
+                title="Yesterday",
+                source="hackernews",
+                sent_date=yesterday,
+            )
+        ],
+        NOW,
+    )
+    store.save_outbox(Outbox(run_date=TODAY, mode="daily", messages=[_msg(0)]))
+
+    http = Http(
+        secrets=[WEBHOOK],
+        transport=httpx.MockTransport(lambda req: httpx.Response(200, json={"id": "1"})),
+        sleep=lambda _: None,
+    )
+    send_pending(store, Notifier(WEBHOOK, http), TODAY, NOW)
+    saved = store.load_history()
+    assert len(saved) == 2
+    assert {h.sent_date for h in saved} == {yesterday, TODAY}
+
+
+def test_send_non_daily_does_not_modify_health_file(tmp_path: Path) -> None:
+    for mode in ("more", "rebuild"):
+        sub = tmp_path / mode
+        store = Store(sub)
+        store.save_health(Health(consecutive_failures={"github": 1}, last_completed_date=date(2026, 12, 27)))
+        health_before = (sub / "health.json").read_bytes()
+        store.save_outbox(Outbox(run_date=TODAY, mode=mode, messages=[_msg(0)]))  # type: ignore[arg-type]
+
+        http = Http(
+            secrets=[WEBHOOK],
+            transport=httpx.MockTransport(lambda req: httpx.Response(200, json={"id": "1"})),
+            sleep=lambda _: None,
+        )
+        report = send_pending(store, Notifier(WEBHOOK, http), TODAY, NOW)
+        assert report == SendReport(sent=1, failed=False, error=None)
+        assert (sub / "health.json").read_bytes() == health_before

@@ -400,8 +400,14 @@ def build(
             items.extend(res.items)
             statuses.extend(res.statuses)
 
+    dedup_history = (
+        [h for h in history if h.sent_date != run_date]
+        if effective_mode == "rebuild"
+        else history
+    )
+
     merged = merge_duplicates(items)
-    fresh = drop_sent(merged, history, now, days=cfg.digest.dedup_days)
+    fresh = drop_sent(merged, dedup_history, now, days=cfg.digest.dedup_days)
     ranked = rank_items(fresh)
     candidates = top_candidates(ranked)
 
@@ -411,7 +417,7 @@ def build(
     effective_llm_fallback = llm_fallback
     if llm is not None:
         entries, llm_err = _select_and_summarize_with_llm(
-            candidates, history, run_date, cfg, http, llm
+            candidates, dedup_history, run_date, cfg, http, llm
         )
         effective_llm_fallback = effective_llm_fallback or llm_err
     else:

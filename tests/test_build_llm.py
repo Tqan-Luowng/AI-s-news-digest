@@ -14,6 +14,7 @@ from src.llm import LlmError
 from src.models import (
     Cluster,
     CollectResult,
+    Health,
     HistoryEntry,
     NewsItem,
     Selection,
@@ -485,3 +486,132 @@ def test_prompt_injection_in_content_cannot_add_link(tmp_path):
     assert "attacker.example" not in desc
     assert "evil.test" not in desc
     assert "@everyone" not in desc
+
+
+def test_rebuild_excludes_today_from_drop_sent_and_recent_titles(tmp_path):
+    now = datetime(2026, 12, 28, 3, 0, tzinfo=UTC)  # 10:00 VN on 2026-12-28
+    today = date(2026, 12, 28)
+    yesterday = date(2026, 12, 27)
+    store = Store(tmp_path / "data")
+    store.save_health(Health(last_completed_date=today))
+    store.save_history(
+        [
+            HistoryEntry(
+                url="https://example.com/lab/today_item",
+                title="Today Sent Title",
+                source="rss",
+                sent_date=today,
+            ),
+            HistoryEntry(
+                url="https://example.com/lab/yesterday_item",
+                title="Yesterday Sent Title",
+                source="rss",
+                sent_date=yesterday,
+            ),
+        ],
+        now,
+    )
+
+    today_item = _item(
+        "today_item",
+        url="https://example.com/lab/today_item",
+        pool="lab",
+        source="rss",
+        category="news",
+        title="Today Sent Title",
+        is_official=True,
+    )
+    yesterday_item = _item(
+        "yesterday_item",
+        url="https://example.com/lab/yesterday_item",
+        pool="lab",
+        source="rss",
+        category="news",
+        title="Yesterday Sent Title",
+        is_official=True,
+    )
+
+    def col(cfg, http, dt):
+        return CollectResult(
+            items=[today_item, yesterday_item],
+            statuses=[SourceStatus(source="rss", state="ok", feeds={"OpenAI": "ok"})],
+        )
+
+    llm = _FakeLlm(selection=Selection(selected_ids=["today_item"]), summaries=[])
+    report = build(
+        _cfg(),
+        load_secrets({}),
+        store,
+        _mock_content_http(),
+        now,
+        llm=llm,
+        collectors=[col],
+        mode="rebuild",
+        request_id="run-rebuild",
+    )
+    assert report.outbox is not None
+    assert len(llm.select_calls) == 1
+    sent_candidates, recent_titles = llm.select_calls[0]
+    assert [c.id for c in sent_candidates] == ["today_item"]
+    assert "Today Sent Title" not in recent_titles
+    assert "Yesterday Sent Title" in recent_titles
+
+
+def test_more_keeps_today_in_drop_sent_and_recent_titles(tmp_path):
+    now = datetime(2026, 12, 28, 3, 0, tzinfo=UTC)
+    today = date(2026, 12, 28)
+    store = Store(tmp_path / "data")
+    store.save_health(Health(last_completed_date=today))
+    store.save_history(
+        [
+            HistoryEntry(
+                url="https://example.com/lab/today_item",
+                title="Today Sent Title",
+                source="rss",
+                sent_date=today,
+            ),
+        ],
+        now,
+    )
+
+    today_item = _item(
+        "today_item",
+        url="https://example.com/lab/today_item",
+        pool="lab",
+        source="rss",
+        category="news",
+        title="Today Sent Title",
+        is_official=True,
+    )
+    fresh_item = _item(
+        "fresh_item",
+        url="https://example.com/lab/fresh_item",
+        pool="lab",
+        source="rss",
+        category="news",
+        title="Fresh Title",
+        is_official=True,
+    )
+
+    def col(cfg, http, dt):
+        return CollectResult(
+            items=[today_item, fresh_item],
+            statuses=[SourceStatus(source="rss", state="ok", feeds={"OpenAI": "ok"})],
+        )
+
+    llm = _FakeLlm(selection=Selection(selected_ids=["fresh_item"]), summaries=[])
+    build(
+        _cfg(),
+        load_secrets({}),
+        store,
+        _mock_content_http(),
+        now,
+        llm=llm,
+        collectors=[col],
+        mode="more",
+        request_id="run-more",
+    )
+    assert len(llm.select_calls) == 1
+    sent_candidates, recent_titles = llm.select_calls[0]
+    assert [c.id for c in sent_candidates] == ["fresh_item"]
+    assert "Today Sent Title" in recent_titles
