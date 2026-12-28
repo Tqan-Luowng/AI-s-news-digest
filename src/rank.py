@@ -1,8 +1,31 @@
 from __future__ import annotations
 
+from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 
-from src.models import NewsItem, Pool, Selection
+from src.config import Settings
+from src.models import NewsItem, Pool, RunMode, Selection
+
+
+@dataclass(frozen=True)
+class Quota:
+    max_items: int
+    max_repos: int
+    max_rising: int
+    max_news: int
+    max_official: int
+
+
+DAILY = Quota(max_items=10, max_repos=5, max_rising=3, max_news=6, max_official=3)
+MORE = Quota(max_items=5, max_repos=0, max_rising=0, max_news=5, max_official=3)
+
+
+def quota_for_mode(mode: RunMode, cfg: Settings) -> Quota:
+    if mode == "more":
+        more_cfg = getattr(cfg, "more", None)
+        max_items = more_cfg.max_items if more_cfg is not None else MORE.max_items
+        return replace(MORE, max_items=max_items, max_news=max_items)
+    return replace(DAILY, max_items=cfg.digest.max_items)
 
 POOL_LIMITS: dict[Pool, int] = {
     "new_repo": 15,
@@ -108,19 +131,22 @@ def _cap_subset(items: list[NewsItem], predicate, limit: int) -> list[NewsItem]:
 def apply_quotas(
     selected: list[NewsItem],
     candidates: list[NewsItem],
-    max_items: int = 10,
+    max_items: int | None = None,
+    *,
+    quota: Quota = DAILY,
 ) -> list[NewsItem]:
-    """Enforce upper bounds and 1..3 official lab slot without padding lower bounds."""
-    if max_items <= 0:
+    """Enforce upper bounds and 1..max_official lab slot without padding lower bounds."""
+    eff = replace(quota, max_items=max_items) if max_items is not None else quota
+    if eff.max_items <= 0:
         return []
 
     result = _dedup_by_id(selected)
 
     # Upper bounds
-    result = _cap_subset(result, lambda i: i.pool == "rising_repo", MAX_RISING)
-    result = _cap_subset(result, _is_repo, MAX_REPOS)
-    result = _cap_subset(result, _is_official_lab, MAX_OFFICIAL_LAB)
-    result = _cap_subset(result, _is_news, MAX_NEWS)
+    result = _cap_subset(result, lambda i: i.pool == "rising_repo", eff.max_rising)
+    result = _cap_subset(result, _is_repo, eff.max_repos)
+    result = _cap_subset(result, _is_official_lab, eff.max_official)
+    result = _cap_subset(result, _is_news, eff.max_news)
 
     # Guarantee at least 1 official lab item if present in eligible candidates
     existing_ids = {item.id for item in result}
@@ -131,10 +157,10 @@ def apply_quotas(
     )
     has_official_lab = any(_is_official_lab(item) for item in result)
 
-    if not has_official_lab and eligible_labs:
+    if not has_official_lab and eligible_labs and eff.max_official > 0 and eff.max_news > 0:
         best_lab = eligible_labs[0]
         news_count = sum(1 for item in result if _is_news(item))
-        if len(result) < max_items and news_count < MAX_NEWS:
+        if len(result) < eff.max_items and news_count < eff.max_news:
             result.append(best_lab)
         else:
             non_official_news = sorted(
@@ -150,8 +176,8 @@ def apply_quotas(
                     victim_id = repos[0].id
                     result = [best_lab if item.id == victim_id else item for item in result]
 
-    # Cap total at max_items while preserving the single official lab slot when possible
-    while len(result) > max_items:
+    # Cap total at eff.max_items while preserving the single official lab slot when possible
+    while len(result) > eff.max_items:
         official_count = sum(1 for item in result if _is_official_lab(item))
         droppable = [
             item for item in result if not (_is_official_lab(item) and official_count <= MIN_OFFICIAL_LAB)
@@ -163,10 +189,19 @@ def apply_quotas(
     return result
 
 
-def fallback_selection(candidates: list[NewsItem], max_items: int = 10) -> Selection:
+def fallback_selection(
+    candidates: list[NewsItem],
+    max_items: int | None = None,
+    *,
+    quota: Quota = DAILY,
+) -> Selection:
     """Deterministic selection honoring lower/upper bounds and official lab priority."""
-    if max_items <= 0 or not candidates:
+    eff = replace(quota, max_items=max_items) if max_items is not None else quota
+    if eff.max_items <= 0 or not candidates:
         return Selection(selected_ids=[], clusters=[], already_sent_ids=[])
+
+    min_repos = min(MIN_REPOS, eff.max_repos)
+    min_news = min(MIN_NEWS, eff.max_news)
 
     unique = _dedup_by_id(candidates)
     chosen: list[NewsItem] = []
@@ -177,17 +212,17 @@ def fallback_selection(candidates: list[NewsItem], max_items: int = 10) -> Selec
     official_lab_count = 0
 
     def _can_add(item: NewsItem) -> bool:
-        if item.id in chosen_ids or len(chosen) >= max_items:
+        if item.id in chosen_ids or len(chosen) >= eff.max_items:
             return False
         if _is_repo(item):
-            if repo_count >= MAX_REPOS:
+            if repo_count >= eff.max_repos:
                 return False
-            if item.pool == "rising_repo" and rising_count >= MAX_RISING:
+            if item.pool == "rising_repo" and rising_count >= eff.max_rising:
                 return False
             return True
-        if news_count >= MAX_NEWS:
+        if news_count >= eff.max_news:
             return False
-        if _is_official_lab(item) and official_lab_count >= MAX_OFFICIAL_LAB:
+        if _is_official_lab(item) and official_lab_count >= eff.max_official:
             return False
         return True
 
@@ -213,24 +248,24 @@ def fallback_selection(candidates: list[NewsItem], max_items: int = 10) -> Selec
     official_labs = [i for i in sorted_all if _is_official_lab(i)]
 
     # 1. Reserve 1 official lab item if available
-    if official_labs:
+    if official_labs and eff.max_official > 0:
         _add(official_labs[0])
 
-    # 2. Meet repo lower bound (3)
+    # 2. Meet repo lower bound
     for item in repos:
-        if repo_count >= MIN_REPOS or len(chosen) >= max_items:
+        if repo_count >= min_repos or len(chosen) >= eff.max_items:
             break
         _add(item)
 
-    # 3. Meet news lower bound (4)
+    # 3. Meet news lower bound
     for item in news:
-        if news_count >= MIN_NEWS or len(chosen) >= max_items:
+        if news_count >= min_news or len(chosen) >= eff.max_items:
             break
         _add(item)
 
-    # 4. Fill remaining slots up to max_items respecting all upper bounds
+    # 4. Fill remaining slots up to eff.max_items respecting all upper bounds
     for item in sorted_all:
-        if len(chosen) >= max_items:
+        if len(chosen) >= eff.max_items:
             break
         _add(item)
 

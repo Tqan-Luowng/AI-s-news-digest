@@ -4,6 +4,7 @@ import re
 
 from src.content import ContentDoc
 from src.models import NewsItem
+from src.rank import DAILY, MIN_NEWS, MIN_REPOS, Quota
 
 MAX_SELECT_DESC_CHARS = 150
 _URL_RE = re.compile(r"https?://\S+|www\.\S+", re.IGNORECASE)
@@ -18,23 +19,44 @@ def _strip_urls(text: str) -> str:
 def build_select_prompt(
     candidates: list[NewsItem],
     recent_titles: list[str],
+    quota: Quota = DAILY,
 ) -> str:
     lines = [
         "Bạn là biên tập viên bản tin kỹ thuật AI & Software Engineering tiếng Việt.",
         "Hãy chọn các mục đáng đọc nhất từ danh sách ứng viên dưới đây và gom các mục nói về cùng một sự kiện.",
         "",
         "Hạn mức bắt buộc:",
-        "- Tối đa 10 mục cho toàn bản tin.",
-        "- Repo (pool new_repo, rising_repo): 3–5 mục, trong đó tối đa 3 mục đang tăng (rising_repo).",
-        "- Tin tức/model (pool hn, hf, lab): 4–6 mục.",
-        "- Bài blog lab chính thức (official=true, pool lab): chọn 1–3 mục nếu có.",
-        "- Nếu không đủ mục chất lượng đáng đọc, chọn ít hơn; tuyệt đối không độn.",
-        "- Gom sự kiện: trong mỗi cụm, ưu tiên nguồn chính thức làm primary_id.",
-        "- Đánh dấu vào already_sent_ids nếu ứng viên trùng sự kiện với tiêu đề đã gửi trong 7 ngày gần đây.",
-        "- Chỉ trả về đúng các id có trong danh sách; không bịa id.",
-        "",
-        "Tiêu đề đã gửi trong 7 ngày gần đây:",
+        f"- Tối đa {quota.max_items} mục cho toàn bản tin.",
     ]
+    if quota.max_repos > 0:
+        min_repos = min(MIN_REPOS, quota.max_repos)
+        min_news = min(MIN_NEWS, quota.max_news)
+        repo_range = f"{min_repos}–{quota.max_repos}" if min_repos < quota.max_repos else f"{quota.max_repos}"
+        news_range = f"{min_news}–{quota.max_news}" if min_news < quota.max_news else f"{quota.max_news}"
+        lines.extend(
+            [
+                f"- Repo (pool new_repo, rising_repo): {repo_range} mục, trong đó tối đa {quota.max_rising} mục đang tăng (rising_repo).",
+                f"- Tin tức/model (pool hn, hf, lab): {news_range} mục.",
+            ]
+        )
+    else:
+        lines.append(
+            f"- Chỉ chọn bài viết/tin tức (tối đa {quota.max_news} mục); KHÔNG chọn repo."
+        )
+    if quota.max_official > 0:
+        lines.append(
+            f"- Bài blog lab chính thức (official=true, pool lab): chọn 1–{quota.max_official} mục nếu có."
+        )
+    lines.extend(
+        [
+            "- Nếu không đủ mục chất lượng đáng đọc, chọn ít hơn; tuyệt đối không độn.",
+            "- Gom sự kiện: trong mỗi cụm, ưu tiên nguồn chính thức làm primary_id.",
+            "- Đánh dấu vào already_sent_ids nếu ứng viên trùng sự kiện với tiêu đề đã gửi trong 7 ngày gần đây.",
+            "- Chỉ trả về đúng các id có trong danh sách; không bịa id.",
+            "",
+            "Tiêu đề đã gửi trong 7 ngày gần đây:",
+        ]
+    )
     if recent_titles:
         for title in recent_titles:
             lines.append(f"- {_strip_urls(title)}")

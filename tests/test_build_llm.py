@@ -21,6 +21,7 @@ from src.models import (
     SourceStatus,
     Summary,
 )
+from src.rank import DAILY, Quota
 from src.state import Store
 
 
@@ -61,7 +62,12 @@ class _FakeLlm:
         self.select_calls: list[tuple[list[NewsItem], list[str]]] = []
         self.summarize_calls: list[list[ContentDoc]] = []
 
-    def select(self, candidates: list[NewsItem], recent_titles: list[str]) -> Selection:
+    def select(
+        self,
+        candidates: list[NewsItem],
+        recent_titles: list[str],
+        quota: Quota = DAILY,
+    ) -> Selection:
         self.select_calls.append((candidates, recent_titles))
         if isinstance(self._selection, Exception):
             raise self._selection

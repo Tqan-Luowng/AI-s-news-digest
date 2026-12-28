@@ -10,6 +10,7 @@ from src.content import ContentDoc
 from src.http import redact
 from src.models import NewsItem, Selection, Summary
 from src.prompts import build_select_prompt, build_summary_prompt
+from src.rank import DAILY, Quota
 
 T = TypeVar("T", bound=BaseModel)
 
@@ -20,7 +21,10 @@ class LlmError(Exception):
 
 class Llm(Protocol):
     def select(
-        self, candidates: list[NewsItem], recent_titles: list[str]
+        self,
+        candidates: list[NewsItem],
+        recent_titles: list[str],
+        quota: Quota = DAILY,
     ) -> Selection: ...
 
     def summarize(self, docs: list[ContentDoc]) -> list[Summary]: ...
@@ -88,9 +92,12 @@ class GeminiLlm:
         raise self._error("All Gemini models failed: " + " | ".join(errors)) from None
 
     def select(
-        self, candidates: list[NewsItem], recent_titles: list[str]
+        self,
+        candidates: list[NewsItem],
+        recent_titles: list[str],
+        quota: Quota = DAILY,
     ) -> Selection:
-        prompt = build_select_prompt(candidates, recent_titles)
+        prompt = build_select_prompt(candidates, recent_titles, quota=quota)
         return self._invoke(prompt, Selection)
 
     def summarize(self, docs: list[ContentDoc]) -> list[Summary]:

@@ -6,6 +6,7 @@ from src.content import ContentDoc
 from src.llm import GeminiLlm, LlmError
 from src.models import NewsItem, Selection
 from src.prompts import build_select_prompt, build_summary_prompt
+from src.rank import MORE, Quota
 
 
 class _FakeModels:
@@ -192,3 +193,29 @@ def test_error_does_not_leak_api_key():
     with pytest.raises(LlmError) as exc_info:
         llm.select([_cand("a")], [])
     assert secret not in str(exc_info.value)
+
+
+def test_select_prompt_uses_more_quota_numbers():
+    prompt = build_select_prompt([_cand("a")], [], quota=MORE)
+    assert "5" in prompt
+    assert "3–5" not in prompt
+    assert "10 mục" not in prompt
+
+
+def test_select_prompt_uses_custom_quota_numbers():
+    q = Quota(max_items=7, max_repos=2, max_rising=1, max_news=5, max_official=2)
+    prompt = build_select_prompt([_cand("a")], [], quota=q)
+    assert "7" in prompt
+    assert "2" in prompt
+    assert "5" in prompt
+
+
+def test_gemini_llm_forwards_quota_to_prompt():
+    client = _FakeClient(
+        ['{"selected_ids": ["a"], "clusters": [], "already_sent_ids": []}']
+    )
+    llm = GeminiLlm("key", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", client=client)
+    llm.select([_cand("a")], [], quota=MORE)
+    sent_prompt = client.models.calls[0]["contents"]
+    assert "5" in sent_prompt
+    assert "10 mục" not in sent_prompt

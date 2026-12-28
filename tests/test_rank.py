@@ -3,7 +3,16 @@ from __future__ import annotations
 from datetime import datetime, timedelta, timezone
 
 from src.models import NewsItem
-from src.rank import POOL_LIMITS, apply_quotas, fallback_selection, rank_items, top_candidates
+from src.rank import (
+    DAILY,
+    MORE,
+    POOL_LIMITS,
+    Quota,
+    apply_quotas,
+    fallback_selection,
+    rank_items,
+    top_candidates,
+)
 
 UTC = timezone.utc
 NOW = datetime(2026, 12, 27, 23, 0, tzinfo=UTC)
@@ -179,3 +188,28 @@ def test_apply_quotas_does_not_pad_under_max() -> None:
     selected = [cands[0], cands[3]]
     out = apply_quotas(selected, cands, max_items=10)
     assert [i.id for i in out] == ["n1", "h1"]
+
+
+def test_more_quota_excludes_repos_and_caps_at_five() -> None:
+    cands = (
+        [_item(f"n{i}", "new_repo", score=0.9 - i * 0.05) for i in range(3)]
+        + [_item(f"h{i}", "hn", score=0.95 - i * 0.05) for i in range(7)]
+    )
+    out = apply_quotas(cands, cands, quota=MORE)
+    assert len(out) == 5
+    assert all(i.category == "news" for i in out)
+    assert not any(i.category == "repo" for i in out)
+
+
+def test_fallback_selection_with_more_quota() -> None:
+    cands = (
+        [_item(f"n{i}", "new_repo", score=0.99 - i * 0.01) for i in range(5)]
+        + [_item(f"h{i}", "hn", score=0.8 - i * 0.05) for i in range(8)]
+    )
+    sel = fallback_selection(cands, quota=MORE)
+    by_id = {i.id: i for i in cands}
+    chosen = [by_id[i] for i in sel.selected_ids]
+    assert len(chosen) == 5
+    assert all(i.category == "news" for i in chosen)
+    assert DAILY == Quota(10, 5, 3, 6, 3)
+    assert MORE == Quota(5, 0, 0, 5, 3)

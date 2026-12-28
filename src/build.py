@@ -28,7 +28,14 @@ from src.models import (
     SourceStatus,
     Summary,
 )
-from src.rank import apply_quotas, fallback_selection, rank_items, top_candidates
+from src.rank import (
+    Quota,
+    apply_quotas,
+    fallback_selection,
+    quota_for_mode,
+    rank_items,
+    top_candidates,
+)
 from src.render import _safe_link_url, render_alert, render_digest, render_notice
 from src.state import Store, digest_done, pending_messages
 
@@ -172,6 +179,7 @@ def _select_and_summarize_with_llm(
     cfg: Settings,
     http: Http,
     llm: Llm,
+    quota: Quota,
 ) -> tuple[list[DigestEntry], bool]:
     llm_failed = False
     recent_cutoff = run_date - timedelta(days=7)
@@ -179,12 +187,12 @@ def _select_and_summarize_with_llm(
 
     select_failed = False
     try:
-        selection = llm.select(candidates, recent_titles)
+        selection = llm.select(candidates, recent_titles, quota=quota)
     except LlmError as exc:
         logger.warning("LLM select failed, falling back: %s", exc)
         llm_failed = True
         select_failed = True
-        selection = fallback_selection(candidates, max_items=cfg.digest.max_items)
+        selection = fallback_selection(candidates, quota=quota)
 
     if select_failed:
         by_id = {item.id: item for item in candidates}
@@ -226,7 +234,7 @@ def _select_and_summarize_with_llm(
             item_map[item.id] for item in candidates if item.id not in excluded
         ]
         selected_items = apply_quotas(
-            initial_selected, eligible_candidates, max_items=cfg.digest.max_items
+            initial_selected, eligible_candidates, quota=quota
         )
 
     if not selected_items:
@@ -414,14 +422,15 @@ def build(
     store.save_candidates(run_date, ranked)
     store.prune_candidates(run_date, days=30)
 
+    quota = quota_for_mode(effective_mode, cfg)
     effective_llm_fallback = llm_fallback
     if llm is not None:
         entries, llm_err = _select_and_summarize_with_llm(
-            candidates, dedup_history, run_date, cfg, http, llm
+            candidates, dedup_history, run_date, cfg, http, llm, quota
         )
         effective_llm_fallback = effective_llm_fallback or llm_err
     else:
-        selection = fallback_selection(candidates, max_items=cfg.digest.max_items)
+        selection = fallback_selection(candidates, quota=quota)
         by_id = {item.id: item for item in candidates}
         selected_items = [by_id[iid] for iid in selection.selected_ids if iid in by_id]
         entries = [
