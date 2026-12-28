@@ -1,43 +1,21 @@
 {
   "run_date": "2026-12-28",
-  "degraded": true,
-  "reasons": [
-    "LLM gặp sự cố, phải dùng chế độ dự phòng."
-  ],
+  "degraded": false,
+  "reasons": [],
   "messages": [
     {
       "index": 0,
-      "kind": "alert",
-      "payload": {
-        "embeds": [
-          {
-            "title": "Cảnh báo bản tin AI & SE",
-            "description": "LLM gặp sự cố, phải dùng chế độ dự phòng.",
-            "color": 14427686
-          }
-        ],
-        "allowed_mentions": {
-          "parse": []
-        }
-      },
-      "item_ids": [],
-      "history": [],
-      "status": "sent",
-      "sent_at": "2026-12-28T04:19:53.926223Z"
-    },
-    {
-      "index": 1,
       "kind": "digest",
       "payload": {
         "embeds": [
           {
-            "title": "Repo GitHub nổi bật · 28/12/2026",
-            "description": "[saadkamal/opensky](https://github.com/saadkamal/opensky) · ⭐ 9,212\nThe best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper. *(chưa tóm tắt bằng AI)*\n\n[lymvista/DeskDive](https://github.com/lymvista/DeskDive) · ⭐ 6,698\nNative Rust alternative to OpenAI Skydive \\(<= 25 MiB\\) for Linux, macOS & Windows. <6 ms capture, MCP for coding agents, instant takeover, any model. *(chưa tóm tắt bằng AI)*\n\n[51bodila/all-uncensored-ai](https://github.com/51bodila/all-uncensored-ai) · ⭐ 8,885\nYour own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private. *(chưa tóm tắt bằng AI)*\n\n[Bndrwe/bob](https://github.com/Bndrwe/bob) · ⭐ 4,403\nA 3D modeling, lighting and rendering engine for AI agents. One small file, no dependencies. *(chưa tóm tắt bằng AI)*\n\n[HKUDS/Game-Anything](https://github.com/HKUDS/Game-Anything) · ⭐ 9,720\nGame-Anything: Play Games. Learn Anything *(chưa tóm tắt bằng AI)*",
+            "title": "Bản làm lại · Repo GitHub · 28/12/2026",
+            "description": "[warpdotdev/open-factory-spec](https://github.com/warpdotdev/open-factory-spec) · ⭐ 1,922 · ≈+25/24h\nOpen Factory Spec là đặc tả mã nguồn mở dạng khai báo, dùng để định nghĩa kiến trúc và hành vi của nhà máy phần mềm gồm nhiều agent.\n→ Đáng chú ý: Giúp các đội ngũ kỹ thuật cấu hình, quản lý và đánh giá hệ thống đa agent đồng bộ, giải quyết khó khăn khi phối hợp nhiều prompt.\n\n[TargetZero1/paperbat](https://github.com/TargetZero1/paperbat) · ⭐ 1,271 · ≈+351/24h\nPaperbat là trình chỉnh sửa PDF miễn phí, chạy hoàn toàn ngoại tuyến bằng Rust, cung cấp ứng dụng desktop, CLI và MCP server.\n→ Đáng chú ý: Cung cấp giải pháp xử lý PDF cục bộ an toàn, không cần tải lên đám mây, tích hợp công cụ MCP hỗ trợ cho AI agent.\n\n[erfanzar/inferrax](https://github.com/erfanzar/inferrax) · ⭐ 1,019 · ≈+120/24h\nInferrax là công cụ suy luận gốc viết bằng Rust và Metal dành riêng cho Apple Silicon, hỗ trợ chạy các mô hình lớn mà không cần Python.\n→ Đáng chú ý: Tối ưu hóa hiệu năng phần cứng Apple Silicon, cho phép chạy mô hình MoE 95B với bộ nhớ tối thiểu và tốc độ cao.",
             "color": 2450411
           },
           {
-            "title": "Model & tin AI nổi bật · 28/12/2026",
-            "description": "[Dedicated cryptanalysis safeguards for Gemini](https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini)\n*(chưa tóm tắt bằng AI)*\n\n[Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023](https://epoch.ai/data-insights/nvidia-euv-capacity-share) · ▲ 355 · 💬 283\n*(chưa tóm tắt bằng AI)*\nLiên quan: HN\n\n[zai-org/GLM-5.4](https://huggingface.co/zai-org/GLM-5.4) · ❤ 1,079 · ↓ 14,124\n*(chưa tóm tắt bằng AI)*\n\n[meta-models/Muse-Glimmer-1.5-30B](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) · ❤ 2,193 · ↓ 83,905\n*(chưa tóm tắt bằng AI)*\n\n[mistralai/NemoChonk-Nano-95B-A7B-Preview](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) · ❤ 2,972 · ↓ 52,407\n*(chưa tóm tắt bằng AI)*",
+            "title": "Bản làm lại · Model & tin AI · 28/12/2026",
+            "description": "[Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023](https://epoch.ai/data-insights/nvidia-euv-capacity-share) · ▲ 417 · 💬 326\nBáo cáo ước tính các chip AI hàng đầu của Nvidia dự kiến tiêu thụ từ 6% đến 9% năng lực quang khắc cực tím \\(EUV\\) toàn cầu vào năm 2027.\n→ Đáng chú ý: Cung cấp góc nhìn định lượng về áp lực chuỗi cung ứng phần cứng và năng lực sản xuất chip AI tiên tiến trên quy mô toàn cầu.\nLiên quan: HN\n\n[AI debt insurance cost surges to record level](https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de) · ▲ 226 · 💬 158\n*(chưa tóm tắt bằng AI)*\nLiên quan: HN\n\n[deepseek-ai/DeepSeek-V4.1-Flash-1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) · ❤ 5,373 · ↓ 246,100\nDeepSeek-V4.1-Flash-1214 là phiên bản nâng cấp cải thiện thời gian hoàn thành tác vụ nhờ gọi công cụ song song.\n→ Đáng chú ý: Giảm thiểu số vòng lặp gọi công cụ và thời gian chờ, cải thiện đáng kể hiệu suất trên các bài toán lập trình và tác vụ dài.\n\n[Dedicated cryptanalysis safeguards for Gemini](https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini)\nGoogle cập nhật chính sách sử dụng và triển khai bộ lọc an toàn trên Gemini nhằm ngăn chặn việc lạm dụng mô hình để phá mã hóa.\n→ Đáng chú ý: Hạn chế rủi ro an ninh mạng do AI gây ra trong lĩnh vực mã hóa, đồng thời duy trì hỗ trợ cho nghiên cứu và phòng thủ bảo mật.",
             "color": 8141549,
             "footer": {
               "text": "GitHub ✓ · HN ✓ · HF ✓ · RSS ✓"
@@ -49,43 +27,33 @@
         }
       },
       "item_ids": [
-        "626a9cf1fa76",
-        "d753bf71acad",
-        "500f6ac2ce6a",
-        "1455d097792e",
+        "3775c703c07d",
+        "22de6e749619",
+        "c45e0648b2b7",
         "460595537776",
-        "76db316bfc8e",
-        "ff6a9d3ae94f",
-        "1295c290c5bc",
-        "2958d99d1164",
-        "ecfe77bc5040"
+        "3cfe295f2302",
+        "050531955e6e",
+        "626a9cf1fa76"
       ],
       "history": [
         {
-          "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini",
+          "url": "https://github.com/warpdotdev/open-factory-spec",
           "related_urls": [],
-          "title": "Dedicated cryptanalysis safeguards for Gemini",
-          "source": "rss",
-          "sent_date": "2026-12-28"
-        },
-        {
-          "url": "https://github.com/saadkamal/opensky",
-          "related_urls": [],
-          "title": "saadkamal/opensky",
+          "title": "warpdotdev/open-factory-spec",
           "source": "github",
           "sent_date": "2026-12-28"
         },
         {
-          "url": "https://github.com/lymvista/DeskDive",
+          "url": "https://github.com/TargetZero1/paperbat",
           "related_urls": [],
-          "title": "lymvista/DeskDive",
+          "title": "TargetZero1/paperbat",
           "source": "github",
           "sent_date": "2026-12-28"
         },
         {
-          "url": "https://github.com/51bodila/all-uncensored-ai",
+          "url": "https://github.com/erfanzar/inferrax",
           "related_urls": [],
-          "title": "51bodila/all-uncensored-ai",
+          "title": "erfanzar/inferrax",
           "source": "github",
           "sent_date": "2026-12-28"
         },
@@ -99,43 +67,33 @@
           "sent_date": "2026-12-28"
         },
         {
-          "url": "https://huggingface.co/zai-org/GLM-5.4",
+          "url": "https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de",
+          "related_urls": [
+            "https://news.ycombinator.com/item?id=51077249"
+          ],
+          "title": "AI debt insurance cost surges to record level",
+          "source": "hackernews",
+          "sent_date": "2026-12-28"
+        },
+        {
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
           "related_urls": [],
-          "title": "zai-org/GLM-5.4",
+          "title": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
           "source": "huggingface",
           "sent_date": "2026-12-28"
         },
         {
-          "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini",
           "related_urls": [],
-          "title": "meta-models/Muse-Glimmer-1.5-30B",
-          "source": "huggingface",
-          "sent_date": "2026-12-28"
-        },
-        {
-          "url": "https://github.com/Bndrwe/bob",
-          "related_urls": [],
-          "title": "Bndrwe/bob",
-          "source": "github",
-          "sent_date": "2026-12-28"
-        },
-        {
-          "url": "https://github.com/HKUDS/Game-Anything",
-          "related_urls": [],
-          "title": "HKUDS/Game-Anything",
-          "source": "github",
-          "sent_date": "2026-12-28"
-        },
-        {
-          "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
-          "related_urls": [],
-          "title": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
-          "source": "huggingface",
+          "title": "Dedicated cryptanalysis safeguards for Gemini",
+          "source": "rss",
           "sent_date": "2026-12-28"
         }
       ],
-      "status": "sent",
-      "sent_at": "2026-12-28T04:19:53.926223Z"
+      "status": "pending",
+      "sent_at": null
     }
-  ]
+  ],
+  "mode": "rebuild",
+  "request_id": "52306542429"
 }
