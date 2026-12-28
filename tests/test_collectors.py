@@ -380,3 +380,63 @@ def test_collectors_catch_network_errors():
         assert res.items == []
         assert res.statuses[0].source == expected_src
         assert res.statuses[0].state == "error"
+
+
+def test_rss_custom_max_age_hours():
+    now = datetime(2026, 12, 28, 0, 0, tzinfo=UTC)
+    cfg = _cfg().model_copy(
+        update={
+            "rss": RssSettings(
+                feeds=[RssFeed(name="OpenAI", url="https://openai.com/news/rss.xml", official=True)]
+            )
+        }
+    )
+    xml = _rss_xml(
+        [
+            ("Age 72h Post", "https://openai.com/index/72h", now - timedelta(hours=72), "72h desc"),
+            ("Age 100h Post", "https://openai.com/index/100h", now - timedelta(hours=100), "100h desc"),
+        ]
+    )
+    http = _mock_http(lambda req: httpx.Response(200, text=xml))
+    assert rss.collect(cfg, http, now).items == []
+    widened = rss.collect(cfg, http, now, max_age_hours=96)
+    assert [it.title for it in widened.items] == ["Age 72h Post"]
+
+
+def test_hn_custom_points_hours_and_hits_per_page():
+    now = datetime(2026, 12, 28, 0, 0, tzinfo=UTC)
+    cfg = _cfg()
+    captured: list[httpx.Request] = []
+    payload = {
+        "hits": [
+            {
+                "objectID": "4001",
+                "title": "72h old AI benchmark with 45 pts",
+                "url": "https://example.com/bench",
+                "points": 45,
+                "num_comments": 12,
+                "created_at_i": int((now - timedelta(hours=72)).timestamp()),
+            }
+        ]
+    }
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        captured.append(req)
+        return httpx.Response(200, json=payload)
+
+    res = hackernews.collect(
+        cfg,
+        _mock_http(handler),
+        now,
+        min_points=40,
+        hours=96,
+        hits_per_page=500,
+    )
+    assert len(captured) == 1
+    params = captured[0].url.params
+    assert params.get("hitsPerPage") == "500"
+    nf = params.get("numericFilters") or ""
+    assert "points>=40" in nf
+    expected_cutoff = int((now - timedelta(hours=96)).timestamp())
+    assert f"created_at_i>={expected_cutoff}" in nf
+    assert [it.title for it in res.items] == ["72h old AI benchmark with 45 pts"]

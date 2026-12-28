@@ -6,7 +6,7 @@ from urllib.parse import urlparse
 
 from src.config import local_date
 from src.health import footer as health_footer
-from src.models import DigestEntry, SourceStatus
+from src.models import DigestEntry, RunMode, SourceStatus
 
 COLOR_REPO = 0x2563EB
 COLOR_NEWS = 0x7C3AED
@@ -214,13 +214,23 @@ def render_notice(
     now: datetime,
     tz: str,
     missed_days: int,
+    mode: RunMode = "daily",
 ) -> dict:
     """Render single-message notice when no new items are available."""
     date_str = local_date(now, tz).strftime("%d/%m/%Y")
     footer_text = _truncate_at_word(health_footer(statuses, missed_days), MAX_FOOTER)
+    if mode == "more":
+        title = f"Đọc thêm · {date_str}"
+        description = "Hết bài mới đáng đọc."
+    elif mode == "rebuild":
+        title = f"Bản làm lại · {date_str}"
+        description = "Hôm nay không có mục mới đáng chú ý."
+    else:
+        title = f"Bản tin AI & SE · {date_str}"
+        description = "Hôm nay không có mục mới đáng chú ý."
     embed: dict = {
-        "title": _truncate_at_word(f"Bản tin AI & SE · {date_str}", MAX_TITLE),
-        "description": "Hôm nay không có mục mới đáng chú ý.",
+        "title": _truncate_at_word(title, MAX_TITLE),
+        "description": description,
         "color": COLOR_NEWS,
     }
     if footer_text:

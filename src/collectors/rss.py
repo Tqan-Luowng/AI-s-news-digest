@@ -66,13 +66,19 @@ def _is_invalid_feed(text: str, parsed: Any) -> bool:
     return False
 
 
-def collect(cfg: Settings, http: Http, now: datetime) -> CollectResult:
+def collect(
+    cfg: Settings,
+    http: Http,
+    now: datetime,
+    *,
+    max_age_hours: int = _MAX_AGE_HOURS,
+) -> CollectResult:
     if now.tzinfo is None or now.utcoffset() is None:
         raise ValueError("now must be timezone-aware")
 
     try:
         now_utc = now.astimezone(UTC)
-        cutoff = now_utc - timedelta(hours=_MAX_AGE_HOURS)
+        cutoff = now_utc - timedelta(hours=max_age_hours)
         feeds = cfg.rss.feeds
         if not feeds:
             return CollectResult(

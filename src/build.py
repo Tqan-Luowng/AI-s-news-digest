@@ -123,6 +123,7 @@ def _build_outbox_messages(
     tz: str,
     run_date: date,
     missed: int,
+    mode: RunMode = "daily",
 ) -> list[OutboxMessage]:
     messages: list[OutboxMessage] = []
     idx = 0
@@ -144,7 +145,9 @@ def _build_outbox_messages(
             OutboxMessage(
                 index=idx,
                 kind="notice",
-                payload=render_notice(statuses, now=now, tz=tz, missed_days=missed),
+                payload=render_notice(
+                    statuses, now=now, tz=tz, missed_days=missed, mode=mode
+                ),
                 item_ids=[],
                 history=[],
             )
@@ -383,24 +386,49 @@ def build(
     statuses: list[SourceStatus] = []
 
     if collectors is None:
-        non_gh_specs: tuple[tuple[Source, Collector], ...] = (
-            ("rss", rss.collect),
-            ("hackernews", hackernews.collect),
-            ("huggingface", huggingface.collect),
-        )
-        for src, fn in non_gh_specs:
-            res = _run_collector(lambda f=fn: f(cfg, http, now), src)
-            items.extend(res.items)
-            statuses.extend(res.statuses)
+        if effective_mode == "more":
+            more_specs: tuple[tuple[Source, Callable[[], CollectResult]], ...] = (
+                (
+                    "rss",
+                    lambda: rss.collect(
+                        cfg, http, now, max_age_hours=cfg.more.lookback_hours
+                    ),
+                ),
+                (
+                    "hackernews",
+                    lambda: hackernews.collect(
+                        cfg,
+                        http,
+                        now,
+                        min_points=cfg.more.hn_min_points,
+                        hours=cfg.more.lookback_hours,
+                        hits_per_page=500,
+                    ),
+                ),
+            )
+            for src, run_fn in more_specs:
+                res = _run_collector(run_fn, src)
+                items.extend(res.items)
+                statuses.extend(res.statuses)
+        else:
+            non_gh_specs: tuple[tuple[Source, Collector], ...] = (
+                ("rss", rss.collect),
+                ("hackernews", hackernews.collect),
+                ("huggingface", huggingface.collect),
+            )
+            for src, fn in non_gh_specs:
+                res = _run_collector(lambda f=fn: f(cfg, http, now), src)
+                items.extend(res.items)
+                statuses.extend(res.statuses)
 
-        hints = github.repos_from_items(items)
-        gh_res = _run_collector(
-            lambda: github.collect(cfg, http, now, snapshots, hint_repos=hints),
-            "github",
-        )
-        items.extend(gh_res.items)
-        statuses.extend(gh_res.statuses)
-        snapshots_dirty = True
+            hints = github.repos_from_items(items)
+            gh_res = _run_collector(
+                lambda: github.collect(cfg, http, now, snapshots, hint_repos=hints),
+                "github",
+            )
+            items.extend(gh_res.items)
+            statuses.extend(gh_res.statuses)
+            snapshots_dirty = True
     else:
         for fn in collectors:
             src = _infer_source(fn)
@@ -460,6 +488,7 @@ def build(
         tz=cfg.timezone,
         run_date=run_date,
         missed=missed,
+        mode=effective_mode,
     )
     outbox = Outbox(
         run_date=run_date,

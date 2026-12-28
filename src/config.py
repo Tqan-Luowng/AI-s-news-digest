@@ -39,6 +39,12 @@ class DigestSettings(_StrictModel):
     dedup_days: int
 
 
+class MoreSettings(_StrictModel):
+    max_items: int = 5
+    hn_min_points: int = 40
+    lookback_hours: int = 96
+
+
 class RssFeed(_StrictModel):
     name: str
     url: str
@@ -56,6 +62,7 @@ class Settings(_StrictModel):
     hackernews: HackerNewsSettings
     digest: DigestSettings
     rss: RssSettings
+    more: MoreSettings = Field(default_factory=MoreSettings)
 
 
 class Secrets(BaseModel):

@@ -53,20 +53,31 @@ def _compile_keyword_patterns(keywords: list[str]) -> list[re.Pattern[str]]:
     ]
 
 
-def collect(cfg: Settings, http: Http, now: datetime) -> CollectResult:
+def collect(
+    cfg: Settings,
+    http: Http,
+    now: datetime,
+    *,
+    min_points: int | None = None,
+    hours: int | None = None,
+    hits_per_page: int = 100,
+) -> CollectResult:
     if now.tzinfo is None or now.utcoffset() is None:
         raise ValueError("now must be timezone-aware")
 
+    eff_min_points = cfg.hackernews.min_points if min_points is None else min_points
+    eff_hours = cfg.hackernews.hours if hours is None else hours
+
     try:
         now_utc = now.astimezone(UTC)
-        cutoff = now_utc - timedelta(hours=cfg.hackernews.hours)
+        cutoff = now_utc - timedelta(hours=eff_hours)
         params = {
             "tags": "story",
             "numericFilters": (
-                f"points>={cfg.hackernews.min_points},"
+                f"points>={eff_min_points},"
                 f"created_at_i>={int(cutoff.timestamp())}"
             ),
-            "hitsPerPage": 100,
+            "hitsPerPage": hits_per_page,
         }
         data = http.get_json(_HN_SEARCH_URL, params=params)
         if not isinstance(data, dict) or not isinstance(data.get("hits"), list):
@@ -88,7 +99,7 @@ def collect(cfg: Settings, http: Http, now: datetime) -> CollectResult:
             if not isinstance(hit, dict):
                 continue
             points = int(hit.get("points") or 0)
-            if points < cfg.hackernews.min_points:
+            if points < eff_min_points:
                 continue
             published_at = _parse_created(hit)
             if published_at is None or published_at < cutoff:

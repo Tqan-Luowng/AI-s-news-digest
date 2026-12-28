@@ -215,3 +215,8 @@ def test_outbox_invalid_mode_rejected():
         Outbox.model_validate(
             {"run_date": "2026-12-28", "mode": "invalid", "messages": []}
         )
+
+
+def test_more_settings_loaded():
+    s = load_settings(Path("config/sources.yaml"))
+    assert (s.more.max_items, s.more.hn_min_points, s.more.lookback_hours) == (5, 40, 96)

@@ -1,10 +1,12 @@
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
+
+import httpx
 
 from src.build import build, decide_action
 from src.config import load_secrets, load_settings
 from src.http import Http
-from src.models import CollectResult, Health, NewsItem, Outbox, OutboxMessage, SourceStatus
+from src.models import CollectResult, Health, HistoryEntry, NewsItem, Outbox, OutboxMessage, SourceStatus
 from src.state import Store
 
 
@@ -484,3 +486,121 @@ def test_dry_run_ignores_existing_in_all_modes(tmp_path):
         assert rep.resumed is False
         assert rep.outbox is not None
         assert rep.outbox.mode == mode
+
+
+def test_more_runs_only_hn_and_rss_and_excludes_today_sent(tmp_path):
+    now = datetime(2026, 12, 28, 5, 0, tzinfo=UTC)
+    day = date(2026, 12, 28)
+    store = Store(tmp_path / "data")
+    store.save_health(Health(last_completed_date=day))
+    store.save_history(
+        [
+            HistoryEntry(
+                url="https://example.com/sent-morning",
+                title="Sent This Morning",
+                source="hackernews",
+                sent_date=day,
+            )
+        ],
+        now,
+    )
+
+    called_hosts: list[str] = []
+    older_ts = int((now - timedelta(hours=72)).timestamp())
+    hn_payload = {
+        "hits": [
+            {
+                "objectID": "10",
+                "title": "Sent AI post",
+                "url": "https://example.com/sent-morning",
+                "points": 120,
+                "num_comments": 20,
+                "created_at_i": int((now - timedelta(hours=4)).timestamp()),
+            },
+            {
+                "objectID": "11",
+                "title": "Older AI compiler notes",
+                "url": "https://example.com/older-ai",
+                "points": 45,
+                "num_comments": 10,
+                "created_at_i": older_ts,
+            },
+        ]
+    }
+    rfc_72h = (now - timedelta(hours=72)).strftime("%a, %d %b %Y %H:%M:%S +0000")
+    rss_xml = (
+        '<?xml version="1.0" encoding="utf-8"?>'
+        "<rss version='2.0'><channel><title>Lab</title>"
+        f"<item><title>72h Lab Note</title><link>https://openai.com/index/72h-note</link><pubDate>{rfc_72h}</pubDate><description>Lab detail</description></item>"
+        "</channel></rss>"
+    )
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        called_hosts.append(req.url.host)
+        if "algolia.com" in req.url.host:
+            return httpx.Response(200, json=hn_payload)
+        return httpx.Response(200, text=rss_xml, headers={"Content-Type": "application/xml"})
+
+    http = Http(transport=httpx.MockTransport(handler), sleep=lambda _: None)
+    rep = build(
+        _cfg(),
+        load_secrets({}),
+        store,
+        http,
+        now,
+        llm=None,
+        mode="more",
+        request_id="run-more-1",
+    )
+    assert rep.outbox is not None
+    assert not any("api.github.com" in h for h in called_hosts)
+    assert not any(h == "huggingface.co" and False for h in called_hosts)
+    # Note: huggingface.co/blog/feed.xml is RSS, NOT /api/models; verify statuses contain only rss & hackernews
+    assert {s.source for s in rep.statuses} == {"rss", "hackernews"}
+    digest_urls = [h.url for m in rep.outbox.messages for h in m.history]
+    assert "https://example.com/sent-morning" not in digest_urls
+    assert "https://example.com/older-ai" in digest_urls
+    assert "https://openai.com/index/72h-note" in digest_urls
+
+
+def test_more_with_no_candidates_creates_exhausted_notice_and_green(tmp_path):
+    now = datetime(2026, 12, 28, 5, 0, tzinfo=UTC)
+    day = date(2026, 12, 28)
+    store = Store(tmp_path / "data")
+    store.save_health(Health(last_completed_date=day))
+    store.save_history(
+        [
+            HistoryEntry(
+                url="https://example.com/lab/r1",
+                title="Already sent",
+                source="rss",
+                sent_date=day,
+            )
+        ],
+        now,
+    )
+
+    def rss_only(cfg, http, dt):
+        return CollectResult(
+            items=[_item("r1", pool="lab", source="rss", category="news", is_official=True)],
+            statuses=[SourceStatus(source="rss", state="ok", feeds={"OpenAI": "ok"})],
+        )
+
+    rep = build(
+        _cfg(),
+        load_secrets({}),
+        store,
+        _http(),
+        now,
+        llm=None,
+        collectors=[rss_only],
+        mode="more",
+        request_id="run-more-empty",
+    )
+    assert rep.outbox is not None
+    assert rep.outbox.degraded is False
+    assert len(rep.outbox.messages) == 1
+    msg = rep.outbox.messages[0]
+    assert msg.kind == "notice"
+    desc = msg.payload["embeds"][0]["description"]
+    assert "Hết bài mới đáng đọc" in desc

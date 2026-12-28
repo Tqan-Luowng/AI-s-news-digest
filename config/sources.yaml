@@ -16,6 +16,10 @@ hackernews:
 digest:
   max_items: 10
   dedup_days: 30
+more:
+  max_items: 5
+  hn_min_points: 40
+  lookback_hours: 96
 rss:
   feeds:
     - name: OpenAI
