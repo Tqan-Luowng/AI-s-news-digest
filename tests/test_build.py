@@ -505,7 +505,7 @@ def test_more_runs_only_hn_and_rss_and_excludes_today_sent(tmp_path):
         now,
     )
 
-    called_hosts: list[str] = []
+    called_requests: list[tuple[str, str]] = []
     older_ts = int((now - timedelta(hours=72)).timestamp())
     hn_payload = {
         "hits": [
@@ -536,7 +536,7 @@ def test_more_runs_only_hn_and_rss_and_excludes_today_sent(tmp_path):
     )
 
     def handler(req: httpx.Request) -> httpx.Response:
-        called_hosts.append(req.url.host)
+        called_requests.append((req.url.host, req.url.path))
         if "algolia.com" in req.url.host:
             return httpx.Response(200, json=hn_payload)
         return httpx.Response(200, text=rss_xml, headers={"Content-Type": "application/xml"})
@@ -553,9 +553,8 @@ def test_more_runs_only_hn_and_rss_and_excludes_today_sent(tmp_path):
         request_id="run-more-1",
     )
     assert rep.outbox is not None
-    assert not any("api.github.com" in h for h in called_hosts)
-    assert not any(h == "huggingface.co" and False for h in called_hosts)
-    # Note: huggingface.co/blog/feed.xml is RSS, NOT /api/models; verify statuses contain only rss & hackernews
+    assert not any("api.github.com" in h for h, _ in called_requests)
+    assert not any(h == "huggingface.co" and p.startswith("/api/") for h, p in called_requests)
     assert {s.source for s in rep.statuses} == {"rss", "hackernews"}
     digest_urls = [h.url for m in rep.outbox.messages for h in m.history]
     assert "https://example.com/sent-morning" not in digest_urls

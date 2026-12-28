@@ -202,6 +202,9 @@ def _select_and_summarize_with_llm(
     *,
     allow_fallback: bool = True,
 ) -> tuple[list[DigestEntry], bool]:
+    if not candidates:
+        return [], False
+
     llm_failed = False
     recent_cutoff = run_date - timedelta(days=7)
     recent_titles = [h.title for h in history if h.sent_date >= recent_cutoff]
@@ -510,11 +513,21 @@ def build(
     )
     missed = missed_days(health, run_date)
     alert_only = effective_mode in ("rebuild", "more") and effective_llm_fallback
+    alerts = list(health_report.alerts)
+    reasons = list(health_report.reasons)
+    if alert_only:
+        manual_msg = "LLM gặp sự cố; hủy bản tin thủ công (không gửi bản dự phòng)."
+        alerts = [
+            manual_msg if "chế độ dự phòng" in line else line for line in alerts
+        ]
+        reasons = [
+            manual_msg if "chế độ dự phòng" in line else line for line in reasons
+        ]
 
     messages = _build_outbox_messages(
         entries,
         statuses,
-        health_report.alerts,
+        alerts,
         now=now,
         tz=cfg.timezone,
         run_date=run_date,
@@ -525,7 +538,7 @@ def build(
     outbox = Outbox(
         run_date=run_date,
         degraded=health_report.degraded,
-        reasons=health_report.reasons,
+        reasons=reasons,
         messages=messages,
         mode=effective_mode,
         request_id=request_id,

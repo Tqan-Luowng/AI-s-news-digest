@@ -686,3 +686,50 @@ def test_more_missing_gemini_key_real_run_alert_only(tmp_path, monkeypatch):
     assert outbox.messages[0].kind == "alert"
     assert outbox.messages[0].item_ids == []
     assert outbox.messages[0].history == []
+    alert_desc = outbox.messages[0].payload["embeds"][0]["description"]
+    assert "hủy bản tin thủ công" in alert_desc
+    assert "phải dùng chế độ dự phòng" not in alert_desc
+
+
+def test_more_with_empty_candidates_skips_llm_select_and_stays_green(tmp_path):
+    now = datetime(2026, 12, 28, 5, 0, tzinfo=UTC)
+    today = date(2026, 12, 28)
+    store = Store(tmp_path / "data")
+    store.save_health(Health(last_completed_date=today))
+    store.save_history(
+        [
+            HistoryEntry(
+                url="https://example.com/lab/r1",
+                title="Already sent",
+                source="rss",
+                sent_date=today,
+            )
+        ],
+        now,
+    )
+
+    def rss_only(cfg, http, dt):
+        return CollectResult(
+            items=[_item("r1", pool="lab", source="rss", category="news", is_official=True)],
+            statuses=[SourceStatus(source="rss", state="ok", feeds={"OpenAI": "ok"})],
+        )
+
+    # Even if LLM would raise on select, empty candidates must never invoke it.
+    llm = _FakeLlm(selection=LlmError("should not be called"), summaries=[])
+    rep = build(
+        _cfg(),
+        load_secrets({}),
+        store,
+        _mock_content_http(),
+        now,
+        llm=llm,
+        collectors=[rss_only],
+        mode="more",
+        request_id="run-more-empty-llm",
+    )
+    assert llm.select_calls == []
+    assert rep.outbox is not None
+    assert rep.outbox.degraded is False
+    assert len(rep.outbox.messages) == 1
+    assert rep.outbox.messages[0].kind == "notice"
+    assert "Hết bài mới đáng đọc" in rep.outbox.messages[0].payload["embeds"][0]["description"]
