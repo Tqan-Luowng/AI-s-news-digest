@@ -90,8 +90,8 @@
           "sent_date": "2026-12-28"
         }
       ],
-      "status": "pending",
-      "sent_at": null
+      "status": "sent",
+      "sent_at": "2026-12-28T13:38:55.062592Z"
     }
   ],
   "mode": "rebuild",
