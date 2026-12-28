@@ -22,8 +22,8 @@
       },
       "item_ids": [],
       "history": [],
-      "status": "pending",
-      "sent_at": null
+      "status": "sent",
+      "sent_at": "2026-12-28T04:19:53.926223Z"
     },
     {
       "index": 1,
@@ -134,8 +134,8 @@
           "sent_date": "2026-12-28"
         }
       ],
-      "status": "pending",
-      "sent_at": null
+      "status": "sent",
+      "sent_at": "2026-12-28T04:19:53.926223Z"
     }
   ]
 }
