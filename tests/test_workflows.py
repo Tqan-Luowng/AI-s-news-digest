@@ -136,3 +136,20 @@ def test_dependencies_are_pinned() -> None:
     assert lines
     for line in lines:
         assert "==" in line, f"Unpinned dependency: {line}"
+
+
+def test_dispatch_has_mode_choice_input() -> None:
+    dispatch = _triggers(_load_workflow())["workflow_dispatch"]
+    mode = dispatch["inputs"]["mode"]
+    assert mode["type"] == "choice"
+    assert mode["options"] == ["daily", "rebuild", "more"]
+    assert mode["default"] == "daily"
+
+
+def test_build_and_dry_run_pass_run_mode_with_daily_default() -> None:
+    steps = _steps(_load_workflow())
+    build = _find_step(steps, lambda s: s.get("id") == "build")
+    dry_run = _find_step(steps, lambda s: "--dry-run" in str(s.get("run", "")))
+    for step in (build, dry_run):
+        assert step["env"]["RUN_MODE"] == "${{ inputs.mode || 'daily' }}"
+        assert '--mode "$RUN_MODE"' in step["run"]
