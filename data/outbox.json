@@ -1,21 +1,43 @@
 {
-  "run_date": "2026-12-27",
-  "degraded": false,
-  "reasons": [],
+  "run_date": "2026-12-28",
+  "degraded": true,
+  "reasons": [
+    "LLM gặp sự cố, phải dùng chế độ dự phòng."
+  ],
   "messages": [
     {
       "index": 0,
+      "kind": "alert",
+      "payload": {
+        "embeds": [
+          {
+            "title": "Cảnh báo bản tin AI & SE",
+            "description": "LLM gặp sự cố, phải dùng chế độ dự phòng.",
+            "color": 14427686
+          }
+        ],
+        "allowed_mentions": {
+          "parse": []
+        }
+      },
+      "item_ids": [],
+      "history": [],
+      "status": "pending",
+      "sent_at": null
+    },
+    {
+      "index": 1,
       "kind": "digest",
       "payload": {
         "embeds": [
           {
-            "title": "Repo GitHub nổi bật · 27/12/2026",
-            "description": "[walidboulanouar/freefall](https://github.com/walidboulanouar/freefall) · ⭐ 45,079\nFreefall là trình tác vụ giọng nói và màn hình mã nguồn mở dành cho Mac, Windows và Linux, hoạt động với mọi mô hình AI.\n→ Đáng chú ý: Hỗ trợ tối ưu hóa quy trình làm việc bằng giọng nói và màn hình kết hợp với các mô hình AI lớn nhỏ.\n\n[context-dot-dev/blood-browser](https://github.com/context-dot-dev/blood-browser) · ⭐ 2,800\nBlood Browser là một trình duyệt tối giản dung lượng 26 MB viết bằng ngôn ngữ Blood, thiết kế riêng cho việc cào dữ liệu và tự động hóa mà không dùng Chromium.\n\n[wrong-nebula/sculta](https://github.com/wrong-nebula/sculta) · ⭐ 40,049\nSculta là công cụ mô hình hóa 3D đa diện thuần Rust gọn nhẹ, tối ưu cho AI agent với CLI nguyên bản, WASM và máy chủ MCP.\n→ Đáng chú ý: Giúp AI agent tạo mô hình 3D nhanh hơn, tốn ít token và RAM hơn đáng kể so với Blender truyền thống.",
+            "title": "Repo GitHub nổi bật · 28/12/2026",
+            "description": "[saadkamal/opensky](https://github.com/saadkamal/opensky) · ⭐ 9,212\nThe best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper. *(chưa tóm tắt bằng AI)*\n\n[lymvista/DeskDive](https://github.com/lymvista/DeskDive) · ⭐ 6,698\nNative Rust alternative to OpenAI Skydive \\(<= 25 MiB\\) for Linux, macOS & Windows. <6 ms capture, MCP for coding agents, instant takeover, any model. *(chưa tóm tắt bằng AI)*\n\n[51bodila/all-uncensored-ai](https://github.com/51bodila/all-uncensored-ai) · ⭐ 8,885\nYour own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private. *(chưa tóm tắt bằng AI)*\n\n[Bndrwe/bob](https://github.com/Bndrwe/bob) · ⭐ 4,403\nA 3D modeling, lighting and rendering engine for AI agents. One small file, no dependencies. *(chưa tóm tắt bằng AI)*\n\n[HKUDS/Game-Anything](https://github.com/HKUDS/Game-Anything) · ⭐ 9,720\nGame-Anything: Play Games. Learn Anything *(chưa tóm tắt bằng AI)*",
             "color": 2450411
           },
           {
-            "title": "Model & tin AI nổi bật · 27/12/2026",
-            "description": "[Frontier AI arrives in laptop-sized open models approximately 11 months later](https://epoch.ai/data-insights/laptop-open-models-eci-gap) · ▲ 1,098 · 💬 435\nCác mô hình mã nguồn mở dung lượng nhỏ chạy trên laptop đang tiến gần đến hiệu suất cấp độ frontier với độ trễ khoảng 11 tháng.\n→ Đáng chú ý: Cung cấp góc nhìn thực tế về xu hướng phát triển và thu hẹp khoảng cách hiệu năng của các mô hình open-weight nhỏ gọn.\nLiên quan: HN\n\n[Japan's word of the year is 'gyurareru', a term for losing your job to AI](https://www.nippon.com/en/articles/-/58275) · ▲ 237 · 💬 159\nTừ khóa của năm 2026 tại Nhật Bản là 'gyurareru', một động từ tiếng lóng chỉ việc con người bị AI qua mặt hoặc cướp mất việc làm.\nLiên quan: HN\n\n[US bill would require identity checks to download certain AI models](https://www.biometricupdate.com/202612/us-bill-would-require-identity-checks-to-download-certain-ai-models) · ▲ 129 · 💬 68\nĐạo luật TRACE tại Mỹ đề xuất yêu cầu xác minh danh tính và lưu trữ thông tin cá nhân đối với người tải lên hoặc tải xuống một số mô hình AI nhất định.\n→ Đáng chú ý: Ảnh hưởng trực tiếp đến quy trình phân phối, nghiên cứu và tải xuống các mô hình AI nguồn mở trên các nền tảng như Hugging Face.\nLiên quan: HN\n\n[Bash is the only tool a coding agent needs](https://ytimesy.com/blog/bash-only) · ▲ 116 · 💬 117\nThực nghiệm cho thấy các mô hình lập trình viên AI hiện nay có thể hoàn thành tốt nhiệm vụ chỉ với công cụ bash thay vì cần thêm read, write hay edit.\nLiên quan: HN\n\n[Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) · ❤ 11,901 · ↓ 567,520\nQwen4-35B-A3B là mô hình mã nguồn mở kết hợp kiến trúc chú ý tuyến tính và thưa, tối ưu cho tác vụ agent dài hạn và ngữ cảnh 1 triệu token.\n→ Đáng chú ý: Cải thiện hiệu năng suy luận, giảm dấu vết cache và tối ưu chi phí hoàn thành tác vụ cho các hệ thống agentic.\n\n[Endings and Beginnings](https://simonwillison.net/2026/Dec/27/endings-and-beginnings)\nBài viết điểm lại góc nhìn cuối năm của Armin Ronacher về trạng thái hiện tại của kỹ thuật agent và những thách thức đạo đức khi LLM thay đổi lao động.\n→ Đáng chú ý: Gợi mở tư duy chiến lược cho các kỹ sư phần mềm trước làn sóng chuyển dịch công nghệ và thay đổi cấu trúc lao động do AI.",
+            "title": "Model & tin AI nổi bật · 28/12/2026",
+            "description": "[Dedicated cryptanalysis safeguards for Gemini](https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini)\n*(chưa tóm tắt bằng AI)*\n\n[Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023](https://epoch.ai/data-insights/nvidia-euv-capacity-share) · ▲ 355 · 💬 283\n*(chưa tóm tắt bằng AI)*\nLiên quan: HN\n\n[zai-org/GLM-5.4](https://huggingface.co/zai-org/GLM-5.4) · ❤ 1,079 · ↓ 14,124\n*(chưa tóm tắt bằng AI)*\n\n[meta-models/Muse-Glimmer-1.5-30B](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) · ❤ 2,193 · ↓ 83,905\n*(chưa tóm tắt bằng AI)*\n\n[mistralai/NemoChonk-Nano-95B-A7B-Preview](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) · ❤ 2,972 · ↓ 52,407\n*(chưa tóm tắt bằng AI)*",
             "color": 8141549,
             "footer": {
               "text": "GitHub ✓ · HN ✓ · HF ✓ · RSS ✓"
@@ -27,91 +49,93 @@
         }
       },
       "item_ids": [
-        "44160f617ac5",
-        "7e71f33a6c57",
-        "e3d1e7732200",
-        "45cdc552181d",
-        "eff873841054",
-        "efdd5b455868",
-        "581a940e6abd",
-        "479aad624a0c",
-        "e47576676425"
+        "626a9cf1fa76",
+        "d753bf71acad",
+        "500f6ac2ce6a",
+        "1455d097792e",
+        "460595537776",
+        "76db316bfc8e",
+        "ff6a9d3ae94f",
+        "1295c290c5bc",
+        "2958d99d1164",
+        "ecfe77bc5040"
       ],
       "history": [
         {
-          "url": "https://github.com/walidboulanouar/freefall",
+          "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini",
           "related_urls": [],
-          "title": "walidboulanouar/freefall",
-          "source": "github",
-          "sent_date": "2026-12-27"
-        },
-        {
-          "url": "https://github.com/context-dot-dev/blood-browser",
-          "related_urls": [],
-          "title": "context-dot-dev/blood-browser",
-          "source": "github",
-          "sent_date": "2026-12-27"
-        },
-        {
-          "url": "https://github.com/wrong-nebula/sculta",
-          "related_urls": [],
-          "title": "wrong-nebula/sculta",
-          "source": "github",
-          "sent_date": "2026-12-27"
-        },
-        {
-          "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
-          "related_urls": [
-            "https://news.ycombinator.com/item?id=51062875"
-          ],
-          "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
-          "source": "hackernews",
-          "sent_date": "2026-12-27"
-        },
-        {
-          "url": "https://www.nippon.com/en/articles/-/58275",
-          "related_urls": [
-            "https://news.ycombinator.com/item?id=51072023"
-          ],
-          "title": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
-          "source": "hackernews",
-          "sent_date": "2026-12-27"
-        },
-        {
-          "url": "https://www.biometricupdate.com/202612/us-bill-would-require-identity-checks-to-download-certain-ai-models",
-          "related_urls": [
-            "https://news.ycombinator.com/item?id=51068225"
-          ],
-          "title": "US bill would require identity checks to download certain AI models",
-          "source": "hackernews",
-          "sent_date": "2026-12-27"
-        },
-        {
-          "url": "https://ytimesy.com/blog/bash-only",
-          "related_urls": [
-            "https://news.ycombinator.com/item?id=51055600"
-          ],
-          "title": "Bash is the only tool a coding agent needs",
-          "source": "hackernews",
-          "sent_date": "2026-12-27"
-        },
-        {
-          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
-          "related_urls": [],
-          "title": "Qwen/Qwen4-35B-A3B",
-          "source": "huggingface",
-          "sent_date": "2026-12-27"
-        },
-        {
-          "url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings",
-          "related_urls": [],
-          "title": "Endings and Beginnings",
+          "title": "Dedicated cryptanalysis safeguards for Gemini",
           "source": "rss",
-          "sent_date": "2026-12-27"
+          "sent_date": "2026-12-28"
+        },
+        {
+          "url": "https://github.com/saadkamal/opensky",
+          "related_urls": [],
+          "title": "saadkamal/opensky",
+          "source": "github",
+          "sent_date": "2026-12-28"
+        },
+        {
+          "url": "https://github.com/lymvista/DeskDive",
+          "related_urls": [],
+          "title": "lymvista/DeskDive",
+          "source": "github",
+          "sent_date": "2026-12-28"
+        },
+        {
+          "url": "https://github.com/51bodila/all-uncensored-ai",
+          "related_urls": [],
+          "title": "51bodila/all-uncensored-ai",
+          "source": "github",
+          "sent_date": "2026-12-28"
+        },
+        {
+          "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+          "related_urls": [
+            "https://news.ycombinator.com/item?id=51073598"
+          ],
+          "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
+          "source": "hackernews",
+          "sent_date": "2026-12-28"
+        },
+        {
+          "url": "https://huggingface.co/zai-org/GLM-5.4",
+          "related_urls": [],
+          "title": "zai-org/GLM-5.4",
+          "source": "huggingface",
+          "sent_date": "2026-12-28"
+        },
+        {
+          "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "related_urls": [],
+          "title": "meta-models/Muse-Glimmer-1.5-30B",
+          "source": "huggingface",
+          "sent_date": "2026-12-28"
+        },
+        {
+          "url": "https://github.com/Bndrwe/bob",
+          "related_urls": [],
+          "title": "Bndrwe/bob",
+          "source": "github",
+          "sent_date": "2026-12-28"
+        },
+        {
+          "url": "https://github.com/HKUDS/Game-Anything",
+          "related_urls": [],
+          "title": "HKUDS/Game-Anything",
+          "source": "github",
+          "sent_date": "2026-12-28"
+        },
+        {
+          "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "related_urls": [],
+          "title": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "source": "huggingface",
+          "sent_date": "2026-12-28"
         }
       ],
-      "status": "sent",
-      "sent_at": "2026-12-27T14:21:55.499405Z"
+      "status": "pending",
+      "sent_at": null
     }
   ]
 }
