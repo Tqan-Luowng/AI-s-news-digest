@@ -22,6 +22,7 @@ from src.models import (
     NewsItem,
     Outbox,
     OutboxMessage,
+    RunMode,
     Source,
     SourceStatus,
     Summary,
@@ -287,6 +288,8 @@ def build(
     collectors: Sequence[Collector] | None = None,
     llm_fallback: bool = False,
     ignore_existing: bool = False,
+    mode: RunMode = "daily",
+    request_id: str | None = None,
 ) -> BuildReport:
     del secrets
 
@@ -384,6 +387,8 @@ def build(
         degraded=health_report.degraded,
         reasons=health_report.reasons,
         messages=messages,
+        mode=mode,
+        request_id=request_id,
     )
 
     store.save_health(new_health)

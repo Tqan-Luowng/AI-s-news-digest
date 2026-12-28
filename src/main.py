@@ -9,7 +9,7 @@ from pathlib import Path
 
 import httpx
 
-from src.build import build
+from src.build import BuildReport, build
 from src.config import Secrets, Settings, load_secrets, load_settings, local_date
 from src.http import Http, setup_logging
 from src.llm import GeminiLlm, Llm
@@ -88,6 +88,8 @@ def _build_parser() -> argparse.ArgumentParser:
     p_build = sub.add_parser("build")
     add_common(p_build)
     p_build.add_argument("--no-llm", action="store_true")
+    p_build.add_argument("--mode", choices=("daily", "rebuild", "more"), default="daily")
+    p_build.add_argument("--request-id", default=None)
 
     p_send = sub.add_parser("send")
     add_common(p_send)
@@ -99,6 +101,8 @@ def _build_parser() -> argparse.ArgumentParser:
     add_common(p_run)
     p_run.add_argument("--dry-run", action="store_true")
     p_run.add_argument("--no-llm", action="store_true")
+    p_run.add_argument("--mode", choices=("daily", "rebuild", "more"), default="daily")
+    p_run.add_argument("--request-id", default=None)
 
     return parser
 
@@ -158,6 +162,15 @@ def main(
             return 1
         return 0
 
+    def _resolve_request_id() -> str | None:
+        raw = getattr(args, "request_id", None)
+        if raw is None:
+            raw = eff_env.get("GITHUB_RUN_ID")
+        if raw is None:
+            return None
+        cleaned = str(raw).strip()
+        return cleaned or None
+
     if args.command == "build":
         store = Store(args.data_dir, readonly=False)
         llm, llm_fallback = _resolve_llm(
@@ -171,6 +184,8 @@ def main(
             now,
             llm=llm,
             llm_fallback=llm_fallback,
+            mode=args.mode,
+            request_id=_resolve_request_id(),
         )
         _write_github_output(eff_env, did_work=not report.skipped)
         return 0
@@ -190,6 +205,8 @@ def main(
                 llm=llm,
                 llm_fallback=llm_fallback,
                 ignore_existing=True,
+                mode=args.mode,
+                request_id=_resolve_request_id(),
             )
             if report.outbox is not None:
                 _print_preview(report.outbox)
@@ -207,6 +224,8 @@ def main(
             now,
             llm=llm,
             llm_fallback=llm_fallback,
+            mode=args.mode,
+            request_id=_resolve_request_id(),
         )
         _write_github_output(eff_env, did_work=not report.skipped)
         if report.skipped:

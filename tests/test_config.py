@@ -202,3 +202,16 @@ def test_models_roundtrip_and_defaults():
     pt = StarPoint(ts=now, stars=123)
     assert pt.stars == 123
     assert entry.ai_summarized is True
+
+
+def test_outbox_legacy_json_defaults_mode_and_request_id():
+    o = Outbox.model_validate({"run_date": "2026-12-28", "messages": []})
+    assert o.mode == "daily"
+    assert o.request_id is None
+
+
+def test_outbox_invalid_mode_rejected():
+    with pytest.raises(ValidationError):
+        Outbox.model_validate(
+            {"run_date": "2026-12-28", "mode": "invalid", "messages": []}
+        )

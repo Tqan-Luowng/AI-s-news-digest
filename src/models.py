@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field
 
 Source = Literal["github", "hackernews", "huggingface", "rss"]
 Pool = Literal["new_repo", "rising_repo", "hn", "hf", "lab"]
+RunMode = Literal["daily", "rebuild", "more"]
 
 
 class NewsItem(BaseModel):
@@ -84,6 +85,8 @@ class Outbox(BaseModel):
     degraded: bool = False
     reasons: list[str] = Field(default_factory=list)
     messages: list[OutboxMessage]
+    mode: RunMode = "daily"
+    request_id: str | None = None
 
 
 class Health(BaseModel):

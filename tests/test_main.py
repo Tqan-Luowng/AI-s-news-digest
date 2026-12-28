@@ -213,3 +213,45 @@ def test_resumed_sets_did_work_true(tmp_path, monkeypatch):
     )
     assert code == 0
     assert "did_work=true" in gh_out.read_text(encoding="utf-8")
+
+
+def test_cli_rejects_unknown_mode():
+    with pytest.raises(SystemExit) as exc:
+        main_mod.main(["build", "--mode", "bogus"], env={})
+    assert exc.value.code == 2
+
+
+def test_cli_passes_mode_and_github_run_id_to_build(tmp_path, monkeypatch):
+    captured: dict = {}
+
+    def fake_build(*args, **kwargs):
+        captured.update(kwargs)
+        return main_mod.BuildReport(skipped=True, resumed=False, outbox=None, statuses=[])
+
+    monkeypatch.setattr(main_mod, "build", fake_build)
+    code = main_mod.main(
+        ["build", "--no-llm", "--mode", "rebuild", "--data-dir", str(tmp_path / "data")],
+        env={"GITHUB_RUN_ID": "998877"},
+        transport=_mock_all_sources([]),
+    )
+    assert code == 0
+    assert captured["mode"] == "rebuild"
+    assert captured["request_id"] == "998877"
+
+
+def test_cli_blank_github_run_id_becomes_none(tmp_path, monkeypatch):
+    captured: dict = {}
+
+    def fake_build(*args, **kwargs):
+        captured.update(kwargs)
+        return main_mod.BuildReport(skipped=True, resumed=False, outbox=None, statuses=[])
+
+    monkeypatch.setattr(main_mod, "build", fake_build)
+    code = main_mod.main(
+        ["run", "--dry-run", "--no-llm", "--mode", "more", "--data-dir", str(tmp_path / "data")],
+        env={"GITHUB_RUN_ID": "   "},
+        transport=_mock_all_sources([]),
+    )
+    assert code == 0
+    assert captured["mode"] == "more"
+    assert captured["request_id"] is None
