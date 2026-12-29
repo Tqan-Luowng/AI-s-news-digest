@@ -1,5 +1,5 @@
 {
-  "run_date": "2026-12-28",
+  "run_date": "2026-12-29",
   "degraded": false,
   "reasons": [],
   "messages": [
@@ -9,13 +9,13 @@
       "payload": {
         "embeds": [
           {
-            "title": "Bản làm lại · Repo GitHub · 28/12/2026",
-            "description": "[warpdotdev/open-factory-spec](https://github.com/warpdotdev/open-factory-spec) · ⭐ 1,922 · ≈+25/24h\nOpen Factory Spec là đặc tả mã nguồn mở dạng khai báo, dùng để định nghĩa kiến trúc và hành vi của nhà máy phần mềm gồm nhiều agent.\n→ Đáng chú ý: Giúp các đội ngũ kỹ thuật cấu hình, quản lý và đánh giá hệ thống đa agent đồng bộ, giải quyết khó khăn khi phối hợp nhiều prompt.\n\n[TargetZero1/paperbat](https://github.com/TargetZero1/paperbat) · ⭐ 1,271 · ≈+351/24h\nPaperbat là trình chỉnh sửa PDF miễn phí, chạy hoàn toàn ngoại tuyến bằng Rust, cung cấp ứng dụng desktop, CLI và MCP server.\n→ Đáng chú ý: Cung cấp giải pháp xử lý PDF cục bộ an toàn, không cần tải lên đám mây, tích hợp công cụ MCP hỗ trợ cho AI agent.\n\n[erfanzar/inferrax](https://github.com/erfanzar/inferrax) · ⭐ 1,019 · ≈+120/24h\nInferrax là công cụ suy luận gốc viết bằng Rust và Metal dành riêng cho Apple Silicon, hỗ trợ chạy các mô hình lớn mà không cần Python.\n→ Đáng chú ý: Tối ưu hóa hiệu năng phần cứng Apple Silicon, cho phép chạy mô hình MoE 95B với bộ nhớ tối thiểu và tốc độ cao.",
+            "title": "Repo GitHub nổi bật · 29/12/2026",
+            "description": "[Sudhendra/pretrain-index](https://github.com/Sudhendra/pretrain-index) · ⭐ 1,833 · ≈+8/24h\npretrain-index cung cấp chỉ mục mã nguồn mở, tối ưu hóa cho AI về các kỹ thuật tiền huấn luyện mô hình nền tảng.\n→ Đáng chú ý: Hữu ích cho các kỹ sư nghiên cứu mô hình nền tảng khi cần tra cứu thông số kỹ thuật và tài liệu nguồn chính thống.\n\n[AliSharjeell/BUADive](https://github.com/AliSharjeell/BUADive) · ⭐ 671\nBUA Dive là công cụ tự động hóa tác vụ máy tính \\(computer use agent\\) đa nền tảng, xây dựng bằng Rust và hỗ trợ nhiều mô hình.\n→ Đáng chú ý: Giúp tự động hóa các thao tác trên màn hình với tốc độ cao, tận dụng gói cước AI hiện có.\n\n[KrisWuli006/k-graph-saas](https://github.com/KrisWuli006/k-graph-saas) · ⭐ 1,931 · ≈+905/24h\nK-Graph SaaS là hệ thống GraphRAG kết hợp cơ sở dữ liệu đồ thị Neo4j và véc-tơ Milvus cho kho tri thức doanh nghiệp.\n→ Đáng chú ý: Hỗ trợ định vị dòng dữ liệu và truy vấn đường đi phức tạp phục vụ kiểm tra nguồn gốc thông tin trong doanh nghiệp.\n\n[LocalMaxxer/LocalMaxxer](https://github.com/LocalMaxxer/LocalMaxxer) · ⭐ 794 · ≈+301/24h\nLocalMaxxer cho phép chạy các mô hình ngôn ngữ lớn như Qwen 4 và DeepSeek V4.1 ngoại tuyến với tốc độ cao trên GPU 8 GB.\n→ Đáng chú ý: Tối ưu hiệu năng chạy mô hình cục bộ trên phần cứng phổ thông, đảm bảo tính riêng tư và miễn phí.\n\n[alesha-pro/Tundra](https://github.com/alesha-pro/Tundra) · ⭐ 322 · ≈+153/24h\nTundra là công cụ suy luận LLM tối ưu riêng cho kiến trúc NVIDIA Ampere, hỗ trợ chạy mô hình nhanh trên GGUF.\n→ Đáng chú ý: Đem lại hiệu năng suy luận cực cao trên GPU phổ thông như RTX 3090 thông qua các nhân CUDA tùy chỉnh.",
             "color": 2450411
           },
           {
-            "title": "Bản làm lại · Model & tin AI · 28/12/2026",
-            "description": "[Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023](https://epoch.ai/data-insights/nvidia-euv-capacity-share) · ▲ 417 · 💬 326\nBáo cáo ước tính các chip AI hàng đầu của Nvidia dự kiến tiêu thụ từ 6% đến 9% năng lực quang khắc cực tím \\(EUV\\) toàn cầu vào năm 2027.\n→ Đáng chú ý: Cung cấp góc nhìn định lượng về áp lực chuỗi cung ứng phần cứng và năng lực sản xuất chip AI tiên tiến trên quy mô toàn cầu.\nLiên quan: HN\n\n[AI debt insurance cost surges to record level](https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de) · ▲ 226 · 💬 158\n*(chưa tóm tắt bằng AI)*\nLiên quan: HN\n\n[deepseek-ai/DeepSeek-V4.1-Flash-1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) · ❤ 5,373 · ↓ 246,100\nDeepSeek-V4.1-Flash-1214 là phiên bản nâng cấp cải thiện thời gian hoàn thành tác vụ nhờ gọi công cụ song song.\n→ Đáng chú ý: Giảm thiểu số vòng lặp gọi công cụ và thời gian chờ, cải thiện đáng kể hiệu suất trên các bài toán lập trình và tác vụ dài.\n\n[Dedicated cryptanalysis safeguards for Gemini](https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini)\nGoogle cập nhật chính sách sử dụng và triển khai bộ lọc an toàn trên Gemini nhằm ngăn chặn việc lạm dụng mô hình để phá mã hóa.\n→ Đáng chú ý: Hạn chế rủi ro an ninh mạng do AI gây ra trong lĩnh vực mã hóa, đồng thời duy trì hỗ trợ cho nghiên cứu và phòng thủ bảo mật.",
+            "title": "Model & tin AI nổi bật · 29/12/2026",
+            "description": "[I'm Exhausted](https://news.ycombinator.com/item?id=51083345) · ▲ 2,023 · 💬 845\nBài viết chia sẻ góc nhìn cá nhân về áp lực và sự mệt mỏi trong kỷ nguyên phát triển phần mềm và đời sống bị ảnh hưởng bởi AI.\n\n[SomebodyGPT – Humans Replace AI](https://somebodygpt.com) · ▲ 385 · 💬 176\nSomebodyGPT là dịch vụ cho phép con người đóng vai trò làm trợ lý AI một cách chậm rãi và thủ công.\nLiên quan: HN\n\n[Tell HN: I am still not convinced](https://news.ycombinator.com/item?id=51092820) · ▲ 272 · 💬 225\nTác giả bày tỏ sự hoài nghi về chất lượng mã nguồn sinh ra bởi AI và tầm quan trọng của việc kỹ sư phải nắm vững mã nguồn.\n→ Đáng chú ý: Nhấn mạnh tầm quan trọng của tư duy kiểm soát mã nguồn và năng lực cốt lõi của kỹ sư phần mềm trước làn sóng AI.\n\n[Mistral AI discloses breach, asks users to rotate credentials](https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach) · ▲ 153 · 💬 24\nMistral AI thông báo sự cố bảo mật lộ dữ liệu tại một số môi trường sandbox Vibe và yêu cầu người dùng thu hồi thông tin xác thực.\n→ Đáng chú ý: Cảnh báo bảo mật quan trọng đối với người dùng dịch vụ, yêu cầu kiểm tra tài khoản và xoay vòng mã khóa.\nLiên quan: HN\n\n[Lightricks/LTX-2.5](https://huggingface.co/Lightricks/LTX-2.5) · ❤ 17,815 · ↓ 3,805,272\n*(chưa tóm tắt bằng AI)*",
             "color": 8141549,
             "footer": {
               "text": "GitHub ✓ · HN ✓ · HF ✓ · RSS ✓"
@@ -27,73 +27,97 @@
         }
       },
       "item_ids": [
-        "3775c703c07d",
-        "22de6e749619",
-        "c45e0648b2b7",
-        "460595537776",
-        "3cfe295f2302",
-        "050531955e6e",
-        "626a9cf1fa76"
+        "3296e724656c",
+        "dcc9f10ee6bf",
+        "98c1258eebcb",
+        "d9b697111475",
+        "3caedc492452",
+        "24ff3761a4f7",
+        "ebb8d22bd293",
+        "6b86f54f163f",
+        "26bdf6219038",
+        "92c1824269f4"
       ],
       "history": [
         {
-          "url": "https://github.com/warpdotdev/open-factory-spec",
+          "url": "https://github.com/Sudhendra/pretrain-index",
           "related_urls": [],
-          "title": "warpdotdev/open-factory-spec",
+          "title": "Sudhendra/pretrain-index",
           "source": "github",
-          "sent_date": "2026-12-28"
+          "sent_date": "2026-12-29"
         },
         {
-          "url": "https://github.com/TargetZero1/paperbat",
+          "url": "https://github.com/AliSharjeell/BUADive",
           "related_urls": [],
-          "title": "TargetZero1/paperbat",
+          "title": "AliSharjeell/BUADive",
           "source": "github",
-          "sent_date": "2026-12-28"
+          "sent_date": "2026-12-29"
         },
         {
-          "url": "https://github.com/erfanzar/inferrax",
+          "url": "https://github.com/KrisWuli006/k-graph-saas",
           "related_urls": [],
-          "title": "erfanzar/inferrax",
+          "title": "KrisWuli006/k-graph-saas",
           "source": "github",
-          "sent_date": "2026-12-28"
+          "sent_date": "2026-12-29"
         },
         {
-          "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
-          "related_urls": [
-            "https://news.ycombinator.com/item?id=51073598"
-          ],
-          "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
+          "url": "https://github.com/LocalMaxxer/LocalMaxxer",
+          "related_urls": [],
+          "title": "LocalMaxxer/LocalMaxxer",
+          "source": "github",
+          "sent_date": "2026-12-29"
+        },
+        {
+          "url": "https://github.com/alesha-pro/Tundra",
+          "related_urls": [],
+          "title": "alesha-pro/Tundra",
+          "source": "github",
+          "sent_date": "2026-12-29"
+        },
+        {
+          "url": "https://news.ycombinator.com/item?id=51083345",
+          "related_urls": [],
+          "title": "I'm Exhausted",
           "source": "hackernews",
-          "sent_date": "2026-12-28"
+          "sent_date": "2026-12-29"
         },
         {
-          "url": "https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de",
+          "url": "https://somebodygpt.com",
           "related_urls": [
-            "https://news.ycombinator.com/item?id=51077249"
+            "https://news.ycombinator.com/item?id=51086663"
           ],
-          "title": "AI debt insurance cost surges to record level",
+          "title": "SomebodyGPT – Humans Replace AI",
           "source": "hackernews",
-          "sent_date": "2026-12-28"
+          "sent_date": "2026-12-29"
         },
         {
-          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+          "url": "https://news.ycombinator.com/item?id=51092820",
           "related_urls": [],
-          "title": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+          "title": "Tell HN: I am still not convinced",
+          "source": "hackernews",
+          "sent_date": "2026-12-29"
+        },
+        {
+          "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach",
+          "related_urls": [
+            "https://news.ycombinator.com/item?id=51091536"
+          ],
+          "title": "Mistral AI discloses breach, asks users to rotate credentials",
+          "source": "hackernews",
+          "sent_date": "2026-12-29"
+        },
+        {
+          "url": "https://huggingface.co/Lightricks/LTX-2.5",
+          "related_urls": [],
+          "title": "Lightricks/LTX-2.5",
           "source": "huggingface",
-          "sent_date": "2026-12-28"
-        },
-        {
-          "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini",
-          "related_urls": [],
-          "title": "Dedicated cryptanalysis safeguards for Gemini",
-          "source": "rss",
-          "sent_date": "2026-12-28"
+          "sent_date": "2026-12-29"
         }
       ],
-      "status": "sent",
-      "sent_at": "2026-12-28T13:38:55.062592Z"
+      "status": "pending",
+      "sent_at": null
     }
   ],
-  "mode": "rebuild",
-  "request_id": "52306542429"
+  "mode": "daily",
+  "request_id": "52447108544"
 }
