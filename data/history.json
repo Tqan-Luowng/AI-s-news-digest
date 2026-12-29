@@ -178,5 +178,79 @@
     "title": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
     "source": "huggingface",
     "sent_date": "2026-12-28"
+  },
+  {
+    "url": "https://github.com/Sudhendra/pretrain-index",
+    "related_urls": [],
+    "title": "Sudhendra/pretrain-index",
+    "source": "github",
+    "sent_date": "2026-12-29"
+  },
+  {
+    "url": "https://github.com/AliSharjeell/BUADive",
+    "related_urls": [],
+    "title": "AliSharjeell/BUADive",
+    "source": "github",
+    "sent_date": "2026-12-29"
+  },
+  {
+    "url": "https://github.com/KrisWuli006/k-graph-saas",
+    "related_urls": [],
+    "title": "KrisWuli006/k-graph-saas",
+    "source": "github",
+    "sent_date": "2026-12-29"
+  },
+  {
+    "url": "https://github.com/LocalMaxxer/LocalMaxxer",
+    "related_urls": [],
+    "title": "LocalMaxxer/LocalMaxxer",
+    "source": "github",
+    "sent_date": "2026-12-29"
+  },
+  {
+    "url": "https://github.com/alesha-pro/Tundra",
+    "related_urls": [],
+    "title": "alesha-pro/Tundra",
+    "source": "github",
+    "sent_date": "2026-12-29"
+  },
+  {
+    "url": "https://news.ycombinator.com/item?id=51083345",
+    "related_urls": [],
+    "title": "I'm Exhausted",
+    "source": "hackernews",
+    "sent_date": "2026-12-29"
+  },
+  {
+    "url": "https://somebodygpt.com",
+    "related_urls": [
+      "https://news.ycombinator.com/item?id=51086663"
+    ],
+    "title": "SomebodyGPT – Humans Replace AI",
+    "source": "hackernews",
+    "sent_date": "2026-12-29"
+  },
+  {
+    "url": "https://news.ycombinator.com/item?id=51092820",
+    "related_urls": [],
+    "title": "Tell HN: I am still not convinced",
+    "source": "hackernews",
+    "sent_date": "2026-12-29"
+  },
+  {
+    "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach",
+    "related_urls": [
+      "https://news.ycombinator.com/item?id=51091536"
+    ],
+    "title": "Mistral AI discloses breach, asks users to rotate credentials",
+    "source": "hackernews",
+    "sent_date": "2026-12-29"
+  },
+  {
+    "url": "https://huggingface.co/Lightricks/LTX-2.5",
+    "related_urls": [],
+    "title": "Lightricks/LTX-2.5",
+    "source": "huggingface",
+    "sent_date": "2026-12-29"
   }
 ]
