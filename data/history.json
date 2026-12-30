@@ -252,5 +252,74 @@
     "title": "Lightricks/LTX-2.5",
     "source": "huggingface",
     "sent_date": "2026-12-29"
+  },
+  {
+    "url": "https://github.com/future-agi/omega",
+    "related_urls": [],
+    "title": "future-agi/omega",
+    "source": "github",
+    "sent_date": "2026-12-30"
+  },
+  {
+    "url": "https://github.com/thom-heinrich/piratecontextprotocol",
+    "related_urls": [],
+    "title": "thom-heinrich/piratecontextprotocol",
+    "source": "github",
+    "sent_date": "2026-12-30"
+  },
+  {
+    "url": "https://github.com/starixs/StarDive",
+    "related_urls": [],
+    "title": "starixs/StarDive",
+    "source": "github",
+    "sent_date": "2026-12-30"
+  },
+  {
+    "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html",
+    "related_urls": [
+      "https://news.ycombinator.com/item?id=51102198"
+    ],
+    "title": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
+    "source": "hackernews",
+    "sent_date": "2026-12-30"
+  },
+  {
+    "url": "https://emeraldbook.org/news/dec-2526-2",
+    "related_urls": [
+      "https://news.ycombinator.com/item?id=51098769"
+    ],
+    "title": "Every \"rogue AI\" incident was prompted to go rogue",
+    "source": "hackernews",
+    "sent_date": "2026-12-30"
+  },
+  {
+    "url": "https://thereader.mitpress.mit.edu/ai-is-making-everything-sound-the-same",
+    "related_urls": [
+      "https://news.ycombinator.com/item?id=51099528"
+    ],
+    "title": "AI is making everything sound the same",
+    "source": "hackernews",
+    "sent_date": "2026-12-30"
+  },
+  {
+    "url": "https://huggingface.co/FermionResearch/Neutrino-2",
+    "related_urls": [],
+    "title": "FermionResearch/Neutrino-2",
+    "source": "huggingface",
+    "sent_date": "2026-12-30"
+  },
+  {
+    "url": "https://simonwillison.net/2026/Dec/30/amos-wenger",
+    "related_urls": [],
+    "title": "Quoting Amos Wenger",
+    "source": "rss",
+    "sent_date": "2026-12-30"
+  },
+  {
+    "url": "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective",
+    "related_urls": [],
+    "title": "Datasette video advent calendar retrospective",
+    "source": "rss",
+    "sent_date": "2026-12-30"
   }
 ]

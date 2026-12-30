@@ -108,8 +108,8 @@
           "sent_date": "2026-12-30"
         }
       ],
-      "status": "pending",
-      "sent_at": null
+      "status": "sent",
+      "sent_at": "2026-12-30T02:44:48.949631Z"
     }
   ],
   "mode": "daily",
