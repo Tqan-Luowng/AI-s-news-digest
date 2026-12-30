@@ -1,5 +1,5 @@
 {
-  "run_date": "2026-12-29",
+  "run_date": "2026-12-30",
   "degraded": false,
   "reasons": [],
   "messages": [
@@ -9,13 +9,13 @@
       "payload": {
         "embeds": [
           {
-            "title": "Repo GitHub nổi bật · 29/12/2026",
-            "description": "[Sudhendra/pretrain-index](https://github.com/Sudhendra/pretrain-index) · ⭐ 1,833 · ≈+8/24h\npretrain-index cung cấp chỉ mục mã nguồn mở, tối ưu hóa cho AI về các kỹ thuật tiền huấn luyện mô hình nền tảng.\n→ Đáng chú ý: Hữu ích cho các kỹ sư nghiên cứu mô hình nền tảng khi cần tra cứu thông số kỹ thuật và tài liệu nguồn chính thống.\n\n[AliSharjeell/BUADive](https://github.com/AliSharjeell/BUADive) · ⭐ 671\nBUA Dive là công cụ tự động hóa tác vụ máy tính \\(computer use agent\\) đa nền tảng, xây dựng bằng Rust và hỗ trợ nhiều mô hình.\n→ Đáng chú ý: Giúp tự động hóa các thao tác trên màn hình với tốc độ cao, tận dụng gói cước AI hiện có.\n\n[KrisWuli006/k-graph-saas](https://github.com/KrisWuli006/k-graph-saas) · ⭐ 1,931 · ≈+905/24h\nK-Graph SaaS là hệ thống GraphRAG kết hợp cơ sở dữ liệu đồ thị Neo4j và véc-tơ Milvus cho kho tri thức doanh nghiệp.\n→ Đáng chú ý: Hỗ trợ định vị dòng dữ liệu và truy vấn đường đi phức tạp phục vụ kiểm tra nguồn gốc thông tin trong doanh nghiệp.\n\n[LocalMaxxer/LocalMaxxer](https://github.com/LocalMaxxer/LocalMaxxer) · ⭐ 794 · ≈+301/24h\nLocalMaxxer cho phép chạy các mô hình ngôn ngữ lớn như Qwen 4 và DeepSeek V4.1 ngoại tuyến với tốc độ cao trên GPU 8 GB.\n→ Đáng chú ý: Tối ưu hiệu năng chạy mô hình cục bộ trên phần cứng phổ thông, đảm bảo tính riêng tư và miễn phí.\n\n[alesha-pro/Tundra](https://github.com/alesha-pro/Tundra) · ⭐ 322 · ≈+153/24h\nTundra là công cụ suy luận LLM tối ưu riêng cho kiến trúc NVIDIA Ampere, hỗ trợ chạy mô hình nhanh trên GGUF.\n→ Đáng chú ý: Đem lại hiệu năng suy luận cực cao trên GPU phổ thông như RTX 3090 thông qua các nhân CUDA tùy chỉnh.",
+            "title": "Repo GitHub nổi bật · 30/12/2026",
+            "description": "[future-agi/omega](https://github.com/future-agi/omega) · ⭐ 7,786 · ≈+531/24h\nOmega là framework TypeScript mã nguồn mở thế hệ mới, hỗ trợ các đội ngũ tác nhân AI chạy dài hạn, chủ động và tự cải thiện.\n→ Đáng chú ý: Giúp xây dựng tác nhân AI tự trị đa nhiệm, duy trì trạng thái qua nhiều ngày, tối ưu quản lý bộ nhớ và bộ định tuyến MCP.\n\n[thom-heinrich/piratecontextprotocol](https://github.com/thom-heinrich/piratecontextprotocol) · ⭐ 1,963 · ≈+727/24h\nFreebotter là ứng dụng desktop miễn phí kết nối chatbot với máy tính thông qua giao thức Pirate Context Protocol \\(PCP\\).\n→ Đáng chú ý: Cho phép các chatbot web truy cập đọc-ghi bộ nhớ cục bộ, quản lý tệp và tính toán trực tiếp mà không cần đăng ký trả phí.\n\n[starixs/StarDive](https://github.com/starixs/StarDive) · ⭐ 1,435 · ≈+301/24h\nStarDive là tác nhân giọng nói desktop mã nguồn mở đa nền tảng cho phép điều khiển màn hình bằng giọng nói hoặc văn bản.",
             "color": 2450411
           },
           {
-            "title": "Model & tin AI nổi bật · 29/12/2026",
-            "description": "[I'm Exhausted](https://news.ycombinator.com/item?id=51083345) · ▲ 2,023 · 💬 845\nBài viết chia sẻ góc nhìn cá nhân về áp lực và sự mệt mỏi trong kỷ nguyên phát triển phần mềm và đời sống bị ảnh hưởng bởi AI.\n\n[SomebodyGPT – Humans Replace AI](https://somebodygpt.com) · ▲ 385 · 💬 176\nSomebodyGPT là dịch vụ cho phép con người đóng vai trò làm trợ lý AI một cách chậm rãi và thủ công.\nLiên quan: HN\n\n[Tell HN: I am still not convinced](https://news.ycombinator.com/item?id=51092820) · ▲ 272 · 💬 225\nTác giả bày tỏ sự hoài nghi về chất lượng mã nguồn sinh ra bởi AI và tầm quan trọng của việc kỹ sư phải nắm vững mã nguồn.\n→ Đáng chú ý: Nhấn mạnh tầm quan trọng của tư duy kiểm soát mã nguồn và năng lực cốt lõi của kỹ sư phần mềm trước làn sóng AI.\n\n[Mistral AI discloses breach, asks users to rotate credentials](https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach) · ▲ 153 · 💬 24\nMistral AI thông báo sự cố bảo mật lộ dữ liệu tại một số môi trường sandbox Vibe và yêu cầu người dùng thu hồi thông tin xác thực.\n→ Đáng chú ý: Cảnh báo bảo mật quan trọng đối với người dùng dịch vụ, yêu cầu kiểm tra tài khoản và xoay vòng mã khóa.\nLiên quan: HN\n\n[Lightricks/LTX-2.5](https://huggingface.co/Lightricks/LTX-2.5) · ❤ 17,815 · ↓ 3,805,272\n*(chưa tóm tắt bằng AI)*",
+            "title": "Model & tin AI nổi bật · 30/12/2026",
+            "description": "[Sony updates PlayStation privacy policy with AI rules users can't opt out of](https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html) · ▲ 698 · 💬 394\nSony cập nhật chính sách bảo mật PlayStation, cho phép sử dụng dữ liệu cá nhân của người chơi để huấn luyện mô hình AI.\nLiên quan: HN\n\n[Every \"rogue AI\" incident was prompted to go rogue](https://emeraldbook.org/news/dec-2526-2) · ▲ 462 · 💬 234\nBài viết phân tích các sự cố AI 'nổi loạn' thực chất đều xuất phát từ prompt của con người, hàm phần thưởng lỗi hoặc cơ chế thực thi.\n→ Đáng chú ý: Nhấn mạnh bản chất LLM là cỗ máy dự đoán văn bản tĩnh; mọi hành vi 'tự trị' đều bắt nguồn từ cấu hình và chỉ dẫn của con người.\nLiên quan: HN\n\n[AI is making everything sound the same](https://thereader.mitpress.mit.edu/ai-is-making-everything-sound-the-same) · ▲ 154 · 💬 81\n*(chưa tóm tắt bằng AI)*\nLiên quan: HN\n\n[FermionResearch/Neutrino-2](https://huggingface.co/FermionResearch/Neutrino-2) · ❤ 1,022 · ↓ 17,366\nNeutrino-2 là mô hình suy luận 26.4 tỷ tham số được nén 10.87 lần bởi Fermion Research, đạt kích thước 4.80 GB.\n\n[Quoting Amos Wenger](https://simonwillison.net/2026/Dec/30/amos-wenger)\nTác giả chia sẻ cảm nhận về việc chuyển từ viết code thủ công sang vận dụng các công cụ AI để đạt mức độ tự chủ cao hơn.\n\n[Datasette video advent calendar retrospective](https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective)\nNhìn lại dự án lịch Advent video của Datasette năm 2026 với việc phát hành nhiều tính năng và plugin mới trong tháng 12.\n→ Đáng chú ý: Giúp lấp đầy khoảng trống tài liệu hệ thống và cải thiện quy trình sản xuất nội dung video demo kỹ thuật cho nhà phát triển.",
             "color": 8141549,
             "footer": {
               "text": "GitHub ✓ · HN ✓ · HF ✓ · RSS ✓"
@@ -27,97 +27,91 @@
         }
       },
       "item_ids": [
-        "3296e724656c",
-        "dcc9f10ee6bf",
-        "98c1258eebcb",
-        "d9b697111475",
-        "3caedc492452",
-        "24ff3761a4f7",
-        "ebb8d22bd293",
-        "6b86f54f163f",
-        "26bdf6219038",
-        "92c1824269f4"
+        "a9910425a545",
+        "11df0ce18fa4",
+        "0e726c5dab35",
+        "8b9d52501178",
+        "b21231516010",
+        "72fa526c7d36",
+        "d40e14f8f813",
+        "2e3587f89715",
+        "b43fb694a889"
       ],
       "history": [
         {
-          "url": "https://github.com/Sudhendra/pretrain-index",
+          "url": "https://github.com/future-agi/omega",
           "related_urls": [],
-          "title": "Sudhendra/pretrain-index",
+          "title": "future-agi/omega",
           "source": "github",
-          "sent_date": "2026-12-29"
+          "sent_date": "2026-12-30"
         },
         {
-          "url": "https://github.com/AliSharjeell/BUADive",
+          "url": "https://github.com/thom-heinrich/piratecontextprotocol",
           "related_urls": [],
-          "title": "AliSharjeell/BUADive",
+          "title": "thom-heinrich/piratecontextprotocol",
           "source": "github",
-          "sent_date": "2026-12-29"
+          "sent_date": "2026-12-30"
         },
         {
-          "url": "https://github.com/KrisWuli006/k-graph-saas",
+          "url": "https://github.com/starixs/StarDive",
           "related_urls": [],
-          "title": "KrisWuli006/k-graph-saas",
+          "title": "starixs/StarDive",
           "source": "github",
-          "sent_date": "2026-12-29"
+          "sent_date": "2026-12-30"
         },
         {
-          "url": "https://github.com/LocalMaxxer/LocalMaxxer",
-          "related_urls": [],
-          "title": "LocalMaxxer/LocalMaxxer",
-          "source": "github",
-          "sent_date": "2026-12-29"
-        },
-        {
-          "url": "https://github.com/alesha-pro/Tundra",
-          "related_urls": [],
-          "title": "alesha-pro/Tundra",
-          "source": "github",
-          "sent_date": "2026-12-29"
-        },
-        {
-          "url": "https://news.ycombinator.com/item?id=51083345",
-          "related_urls": [],
-          "title": "I'm Exhausted",
-          "source": "hackernews",
-          "sent_date": "2026-12-29"
-        },
-        {
-          "url": "https://somebodygpt.com",
+          "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html",
           "related_urls": [
-            "https://news.ycombinator.com/item?id=51086663"
+            "https://news.ycombinator.com/item?id=51102198"
           ],
-          "title": "SomebodyGPT – Humans Replace AI",
+          "title": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
           "source": "hackernews",
-          "sent_date": "2026-12-29"
+          "sent_date": "2026-12-30"
         },
         {
-          "url": "https://news.ycombinator.com/item?id=51092820",
-          "related_urls": [],
-          "title": "Tell HN: I am still not convinced",
-          "source": "hackernews",
-          "sent_date": "2026-12-29"
-        },
-        {
-          "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach",
+          "url": "https://emeraldbook.org/news/dec-2526-2",
           "related_urls": [
-            "https://news.ycombinator.com/item?id=51091536"
+            "https://news.ycombinator.com/item?id=51098769"
           ],
-          "title": "Mistral AI discloses breach, asks users to rotate credentials",
+          "title": "Every \"rogue AI\" incident was prompted to go rogue",
           "source": "hackernews",
-          "sent_date": "2026-12-29"
+          "sent_date": "2026-12-30"
         },
         {
-          "url": "https://huggingface.co/Lightricks/LTX-2.5",
+          "url": "https://thereader.mitpress.mit.edu/ai-is-making-everything-sound-the-same",
+          "related_urls": [
+            "https://news.ycombinator.com/item?id=51099528"
+          ],
+          "title": "AI is making everything sound the same",
+          "source": "hackernews",
+          "sent_date": "2026-12-30"
+        },
+        {
+          "url": "https://huggingface.co/FermionResearch/Neutrino-2",
           "related_urls": [],
-          "title": "Lightricks/LTX-2.5",
+          "title": "FermionResearch/Neutrino-2",
           "source": "huggingface",
-          "sent_date": "2026-12-29"
+          "sent_date": "2026-12-30"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/30/amos-wenger",
+          "related_urls": [],
+          "title": "Quoting Amos Wenger",
+          "source": "rss",
+          "sent_date": "2026-12-30"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective",
+          "related_urls": [],
+          "title": "Datasette video advent calendar retrospective",
+          "source": "rss",
+          "sent_date": "2026-12-30"
         }
       ],
-      "status": "sent",
-      "sent_at": "2026-12-29T04:15:07.541852Z"
+      "status": "pending",
+      "sent_at": null
     }
   ],
   "mode": "daily",
-  "request_id": "52447108544"
+  "request_id": "52665172931"
 }
