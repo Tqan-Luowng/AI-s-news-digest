@@ -1,5 +1,5 @@
 {
-  "run_date": "2026-12-30",
+  "run_date": "2026-12-31",
   "degraded": false,
   "reasons": [],
   "messages": [
@@ -9,13 +9,13 @@
       "payload": {
         "embeds": [
           {
-            "title": "Repo GitHub nổi bật · 30/12/2026",
-            "description": "[future-agi/omega](https://github.com/future-agi/omega) · ⭐ 7,786 · ≈+531/24h\nOmega là framework TypeScript mã nguồn mở thế hệ mới, hỗ trợ các đội ngũ tác nhân AI chạy dài hạn, chủ động và tự cải thiện.\n→ Đáng chú ý: Giúp xây dựng tác nhân AI tự trị đa nhiệm, duy trì trạng thái qua nhiều ngày, tối ưu quản lý bộ nhớ và bộ định tuyến MCP.\n\n[thom-heinrich/piratecontextprotocol](https://github.com/thom-heinrich/piratecontextprotocol) · ⭐ 1,963 · ≈+727/24h\nFreebotter là ứng dụng desktop miễn phí kết nối chatbot với máy tính thông qua giao thức Pirate Context Protocol \\(PCP\\).\n→ Đáng chú ý: Cho phép các chatbot web truy cập đọc-ghi bộ nhớ cục bộ, quản lý tệp và tính toán trực tiếp mà không cần đăng ký trả phí.\n\n[starixs/StarDive](https://github.com/starixs/StarDive) · ⭐ 1,435 · ≈+301/24h\nStarDive là tác nhân giọng nói desktop mã nguồn mở đa nền tảng cho phép điều khiển màn hình bằng giọng nói hoặc văn bản.",
+            "title": "Repo GitHub nổi bật · 31/12/2026",
+            "description": "[hridaya423/kelvin](https://github.com/hridaya423/kelvin) · ⭐ 1,548 · ≈+259/24h\nKelvin là trình soạn thảo mã nguồn mở viết bằng Rust dành cho các dự án KiCad 10, hỗ trợ mở trực tiếp tệp KiCad và nhập dữ liệu từ 14 công cụ khác.\n\n[sherwinvishesh/bungee](https://github.com/sherwinvishesh/bungee) · ⭐ 855 · ≈+147/24h\nBungee là một desktop agent mã nguồn mở dành cho macOS và Linux, cho phép điều khiển ứng dụng qua giọng nói hoặc văn bản với tính năng hoàn tác thao tác.\n→ Đáng chú ý: Giúp tự động hóa các tác vụ trên giao diện màn hình máy tính và hỗ trợ tích hợp với các coding agent qua MCP.\n\n[Joker-x-dev/DeftHand](https://github.com/Joker-x-dev/DeftHand) · ⭐ 1,064 · ≈+163/24h\nDeftHand là trợ lý AI toàn năng trên điện thoại Android, hỗ trợ tự động hóa tác vụ, ghi lại thao tác và chạy các mô hình cục bộ ngoại tuyến.\n→ Đáng chú ý: Tối ưu hóa quy trình làm việc trên di động thông qua quy tắc tự động, ghi hình thao tác và tích hợp mô hình cục bộ.",
             "color": 2450411
           },
           {
-            "title": "Model & tin AI nổi bật · 30/12/2026",
-            "description": "[Sony updates PlayStation privacy policy with AI rules users can't opt out of](https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html) · ▲ 698 · 💬 394\nSony cập nhật chính sách bảo mật PlayStation, cho phép sử dụng dữ liệu cá nhân của người chơi để huấn luyện mô hình AI.\nLiên quan: HN\n\n[Every \"rogue AI\" incident was prompted to go rogue](https://emeraldbook.org/news/dec-2526-2) · ▲ 462 · 💬 234\nBài viết phân tích các sự cố AI 'nổi loạn' thực chất đều xuất phát từ prompt của con người, hàm phần thưởng lỗi hoặc cơ chế thực thi.\n→ Đáng chú ý: Nhấn mạnh bản chất LLM là cỗ máy dự đoán văn bản tĩnh; mọi hành vi 'tự trị' đều bắt nguồn từ cấu hình và chỉ dẫn của con người.\nLiên quan: HN\n\n[AI is making everything sound the same](https://thereader.mitpress.mit.edu/ai-is-making-everything-sound-the-same) · ▲ 154 · 💬 81\n*(chưa tóm tắt bằng AI)*\nLiên quan: HN\n\n[FermionResearch/Neutrino-2](https://huggingface.co/FermionResearch/Neutrino-2) · ❤ 1,022 · ↓ 17,366\nNeutrino-2 là mô hình suy luận 26.4 tỷ tham số được nén 10.87 lần bởi Fermion Research, đạt kích thước 4.80 GB.\n\n[Quoting Amos Wenger](https://simonwillison.net/2026/Dec/30/amos-wenger)\nTác giả chia sẻ cảm nhận về việc chuyển từ viết code thủ công sang vận dụng các công cụ AI để đạt mức độ tự chủ cao hơn.\n\n[Datasette video advent calendar retrospective](https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective)\nNhìn lại dự án lịch Advent video của Datasette năm 2026 với việc phát hành nhiều tính năng và plugin mới trong tháng 12.\n→ Đáng chú ý: Giúp lấp đầy khoảng trống tài liệu hệ thống và cải thiện quy trình sản xuất nội dung video demo kỹ thuật cho nhà phát triển.",
+            "title": "Model & tin AI nổi bật · 31/12/2026",
+            "description": "[SpaceX used Anthropic AI to train Grok](https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html) · ▲ 460 · 💬 391\n*(chưa tóm tắt bằng AI)*\nLiên quan: HN\n\n[Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX](https://github.com/colombo-77/trapman) · ▲ 190 · 💬 51\nTrapman là một hệ thống honeypot mê cung vô tận hoạt động như một tarpit nhằm lãng phí thời gian và token của các tác nhân tấn công AI.\n→ Đáng chú ý: Bảo vệ hệ thống bằng cách đánh lạc hướng các AI attack agent bằng mạng lưới dịch vụ giả lập không có kết nối thoát ra ngoài.\nLiên quan: HN\n\n[Nobody asked for this AI future](https://www.natesilver.net/p/nobody-asked-for-this-ai-future) · ▲ 177 · 💬 193\nBài viết bàn về những lo ngại của cộng đồng đối với tương lai do các phòng thí nghiệm AI vẽ ra, dự báo phản ứng dữ dội có thể xảy ra vào năm 2027.\nLiên quan: HN\n\n[AI artist crash: Spotify biggest AI acts lost 68% of their listeners in 6 months](https://soullessmusic.com/articles/biggest-ai-artists-december-2026) · ▲ 110 · 💬 127\nSố liệu thống kê trên Spotify cho thấy lượng người nghe hàng tháng của các nghệ sĩ AI lớn nhất đã giảm 66% trong vòng sáu tháng cuối năm 2026.\n→ Đáng chú ý: Cung cấp góc nhìn thực tế về sự sụt giảm lượng khán giả nghe nhạc tạo bởi AI trên các nền tảng phát trực tuyến.\nLiên quan: HN\n\n[Jarvis](https://simonwillison.net/2026/Dec/30/jarvis)\nTrải nghiệm điều khiển bằng giọng nói phần mềm Bambu Studio trên máy Mac để mô hình hóa và in đối tượng 3D bằng công cụ Skydive của OpenAI.\n→ Đáng chú ý: Minh họa ứng dụng thực tế của mô hình ngôn ngữ lớn trong việc điều khiển phần mềm kỹ thuật 3D qua giọng nói.",
             "color": 8141549,
             "footer": {
               "text": "GitHub ✓ · HN ✓ · HF ✓ · RSS ✓"
@@ -27,91 +27,85 @@
         }
       },
       "item_ids": [
-        "a9910425a545",
-        "11df0ce18fa4",
-        "0e726c5dab35",
-        "8b9d52501178",
-        "b21231516010",
-        "72fa526c7d36",
-        "d40e14f8f813",
-        "2e3587f89715",
-        "b43fb694a889"
+        "f3643b172228",
+        "3c2c4bf1abaf",
+        "0ea80b8e6395",
+        "45196804f947",
+        "ed9098a7bc84",
+        "0e93454cb215",
+        "ff4476206bc5",
+        "7576effde48e"
       ],
       "history": [
         {
-          "url": "https://github.com/future-agi/omega",
+          "url": "https://github.com/hridaya423/kelvin",
           "related_urls": [],
-          "title": "future-agi/omega",
+          "title": "hridaya423/kelvin",
           "source": "github",
-          "sent_date": "2026-12-30"
+          "sent_date": "2026-12-31"
         },
         {
-          "url": "https://github.com/thom-heinrich/piratecontextprotocol",
+          "url": "https://github.com/sherwinvishesh/bungee",
           "related_urls": [],
-          "title": "thom-heinrich/piratecontextprotocol",
+          "title": "sherwinvishesh/bungee",
           "source": "github",
-          "sent_date": "2026-12-30"
+          "sent_date": "2026-12-31"
         },
         {
-          "url": "https://github.com/starixs/StarDive",
+          "url": "https://github.com/Joker-x-dev/DeftHand",
           "related_urls": [],
-          "title": "starixs/StarDive",
+          "title": "Joker-x-dev/DeftHand",
           "source": "github",
-          "sent_date": "2026-12-30"
+          "sent_date": "2026-12-31"
         },
         {
-          "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html",
+          "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html",
           "related_urls": [
-            "https://news.ycombinator.com/item?id=51102198"
+            "https://news.ycombinator.com/item?id=51121955"
           ],
-          "title": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
+          "title": "SpaceX used Anthropic AI to train Grok",
           "source": "hackernews",
-          "sent_date": "2026-12-30"
+          "sent_date": "2026-12-31"
         },
         {
-          "url": "https://emeraldbook.org/news/dec-2526-2",
+          "url": "https://github.com/colombo-77/trapman",
           "related_urls": [
-            "https://news.ycombinator.com/item?id=51098769"
+            "https://news.ycombinator.com/item?id=51102137"
           ],
-          "title": "Every \"rogue AI\" incident was prompted to go rogue",
+          "title": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
           "source": "hackernews",
-          "sent_date": "2026-12-30"
+          "sent_date": "2026-12-31"
         },
         {
-          "url": "https://thereader.mitpress.mit.edu/ai-is-making-everything-sound-the-same",
+          "url": "https://www.natesilver.net/p/nobody-asked-for-this-ai-future",
           "related_urls": [
-            "https://news.ycombinator.com/item?id=51099528"
+            "https://news.ycombinator.com/item?id=51123733"
           ],
-          "title": "AI is making everything sound the same",
+          "title": "Nobody asked for this AI future",
           "source": "hackernews",
-          "sent_date": "2026-12-30"
+          "sent_date": "2026-12-31"
         },
         {
-          "url": "https://huggingface.co/FermionResearch/Neutrino-2",
+          "url": "https://soullessmusic.com/articles/biggest-ai-artists-december-2026",
+          "related_urls": [
+            "https://news.ycombinator.com/item?id=51113632"
+          ],
+          "title": "AI artist crash: Spotify biggest AI acts lost 68% of their listeners in 6 months",
+          "source": "hackernews",
+          "sent_date": "2026-12-31"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/30/jarvis",
           "related_urls": [],
-          "title": "FermionResearch/Neutrino-2",
-          "source": "huggingface",
-          "sent_date": "2026-12-30"
-        },
-        {
-          "url": "https://simonwillison.net/2026/Dec/30/amos-wenger",
-          "related_urls": [],
-          "title": "Quoting Amos Wenger",
+          "title": "Jarvis",
           "source": "rss",
-          "sent_date": "2026-12-30"
-        },
-        {
-          "url": "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective",
-          "related_urls": [],
-          "title": "Datasette video advent calendar retrospective",
-          "source": "rss",
-          "sent_date": "2026-12-30"
+          "sent_date": "2026-12-31"
         }
       ],
-      "status": "sent",
-      "sent_at": "2026-12-30T02:44:48.949631Z"
+      "status": "pending",
+      "sent_at": null
     }
   ],
   "mode": "daily",
-  "request_id": "52665172931"
+  "request_id": "52888917514"
 }
