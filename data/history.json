@@ -321,5 +321,69 @@
     "title": "Datasette video advent calendar retrospective",
     "source": "rss",
     "sent_date": "2026-12-30"
+  },
+  {
+    "url": "https://github.com/hridaya423/kelvin",
+    "related_urls": [],
+    "title": "hridaya423/kelvin",
+    "source": "github",
+    "sent_date": "2026-12-31"
+  },
+  {
+    "url": "https://github.com/sherwinvishesh/bungee",
+    "related_urls": [],
+    "title": "sherwinvishesh/bungee",
+    "source": "github",
+    "sent_date": "2026-12-31"
+  },
+  {
+    "url": "https://github.com/Joker-x-dev/DeftHand",
+    "related_urls": [],
+    "title": "Joker-x-dev/DeftHand",
+    "source": "github",
+    "sent_date": "2026-12-31"
+  },
+  {
+    "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html",
+    "related_urls": [
+      "https://news.ycombinator.com/item?id=51121955"
+    ],
+    "title": "SpaceX used Anthropic AI to train Grok",
+    "source": "hackernews",
+    "sent_date": "2026-12-31"
+  },
+  {
+    "url": "https://github.com/colombo-77/trapman",
+    "related_urls": [
+      "https://news.ycombinator.com/item?id=51102137"
+    ],
+    "title": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
+    "source": "hackernews",
+    "sent_date": "2026-12-31"
+  },
+  {
+    "url": "https://www.natesilver.net/p/nobody-asked-for-this-ai-future",
+    "related_urls": [
+      "https://news.ycombinator.com/item?id=51123733"
+    ],
+    "title": "Nobody asked for this AI future",
+    "source": "hackernews",
+    "sent_date": "2026-12-31"
+  },
+  {
+    "url": "https://soullessmusic.com/articles/biggest-ai-artists-december-2026",
+    "related_urls": [
+      "https://news.ycombinator.com/item?id=51113632"
+    ],
+    "title": "AI artist crash: Spotify biggest AI acts lost 68% of their listeners in 6 months",
+    "source": "hackernews",
+    "sent_date": "2026-12-31"
+  },
+  {
+    "url": "https://simonwillison.net/2026/Dec/30/jarvis",
+    "related_urls": [],
+    "title": "Jarvis",
+    "source": "rss",
+    "sent_date": "2026-12-31"
   }
 ]
