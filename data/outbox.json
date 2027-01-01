@@ -102,8 +102,8 @@
           "sent_date": "2027-01-01"
         }
       ],
-      "status": "pending",
-      "sent_at": null
+      "status": "sent",
+      "sent_at": "2027-01-01T02:46:59.441403Z"
     }
   ],
   "mode": "daily",

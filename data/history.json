@@ -385,5 +385,69 @@
     "title": "Jarvis",
     "source": "rss",
     "sent_date": "2026-12-31"
+  },
+  {
+    "url": "https://github.com/LeoBernazzoli/co-op",
+    "related_urls": [],
+    "title": "LeoBernazzoli/co-op",
+    "source": "github",
+    "sent_date": "2027-01-01"
+  },
+  {
+    "url": "https://github.com/rustyardorg/rustyard",
+    "related_urls": [],
+    "title": "rustyardorg/rustyard",
+    "source": "github",
+    "sent_date": "2027-01-01"
+  },
+  {
+    "url": "https://github.com/mirabase/mirabase",
+    "related_urls": [],
+    "title": "mirabase/mirabase",
+    "source": "github",
+    "sent_date": "2027-01-01"
+  },
+  {
+    "url": "https://reclaimthenet.org/california-outlaws-ai-tools-without-image-tagging",
+    "related_urls": [
+      "https://news.ycombinator.com/item?id=51129875"
+    ],
+    "title": "California outlaws free AI tools that won't tag your pictures",
+    "source": "hackernews",
+    "sent_date": "2027-01-01"
+  },
+  {
+    "url": "https://www.science.org/content/article/honest-errors-or-fraud-ai-audits-scientific-papers-raise-host-questions",
+    "related_urls": [
+      "https://news.ycombinator.com/item?id=51139415"
+    ],
+    "title": "Honest errors or fraud? AI audits of scientific papers raise host of questions",
+    "source": "hackernews",
+    "sent_date": "2027-01-01"
+  },
+  {
+    "url": "https://imgur.com/a/3YQon9a",
+    "related_urls": [
+      "https://news.ycombinator.com/item?id=51122825"
+    ],
+    "title": "Claude 5.6 now bans genealogical research?",
+    "source": "hackernews",
+    "sent_date": "2027-01-01"
+  },
+  {
+    "url": "https://www.theguardian.com/technology/2026/dec/31/google-ai-schools-consent",
+    "related_urls": [
+      "https://news.ycombinator.com/item?id=51137617"
+    ],
+    "title": "Google treated consent as a 'speed bump' in the AI race – a $1B miscalculation",
+    "source": "hackernews",
+    "sent_date": "2027-01-01"
+  },
+  {
+    "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1",
+    "related_urls": [],
+    "title": "Grok 5 and River-1-Base",
+    "source": "rss",
+    "sent_date": "2027-01-01"
   }
 ]
