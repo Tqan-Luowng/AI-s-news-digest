@@ -1,5 +1,5 @@
 {
-  "run_date": "2026-12-31",
+  "run_date": "2027-01-01",
   "degraded": false,
   "reasons": [],
   "messages": [
@@ -9,13 +9,13 @@
       "payload": {
         "embeds": [
           {
-            "title": "Repo GitHub nổi bật · 31/12/2026",
-            "description": "[hridaya423/kelvin](https://github.com/hridaya423/kelvin) · ⭐ 1,548 · ≈+259/24h\nKelvin là trình soạn thảo mã nguồn mở viết bằng Rust dành cho các dự án KiCad 10, hỗ trợ mở trực tiếp tệp KiCad và nhập dữ liệu từ 14 công cụ khác.\n\n[sherwinvishesh/bungee](https://github.com/sherwinvishesh/bungee) · ⭐ 855 · ≈+147/24h\nBungee là một desktop agent mã nguồn mở dành cho macOS và Linux, cho phép điều khiển ứng dụng qua giọng nói hoặc văn bản với tính năng hoàn tác thao tác.\n→ Đáng chú ý: Giúp tự động hóa các tác vụ trên giao diện màn hình máy tính và hỗ trợ tích hợp với các coding agent qua MCP.\n\n[Joker-x-dev/DeftHand](https://github.com/Joker-x-dev/DeftHand) · ⭐ 1,064 · ≈+163/24h\nDeftHand là trợ lý AI toàn năng trên điện thoại Android, hỗ trợ tự động hóa tác vụ, ghi lại thao tác và chạy các mô hình cục bộ ngoại tuyến.\n→ Đáng chú ý: Tối ưu hóa quy trình làm việc trên di động thông qua quy tắc tự động, ghi hình thao tác và tích hợp mô hình cục bộ.",
+            "title": "Repo GitHub nổi bật · 01/01/2027",
+            "description": "[LeoBernazzoli/co-op](https://github.com/LeoBernazzoli/co-op) · ⭐ 1,014 · ≈+148/24h\nPlugin co-op giúp các coding agent tránh xung đột mã nguồn khi nhiều thành viên cùng chỉnh sửa một repository.\n\n[rustyardorg/rustyard](https://github.com/rustyardorg/rustyard) · ⭐ 2,171 · ≈+80/24h\nRustyard là kho ứng dụng và trình quản lý gói mã nguồn mở dành riêng cho các phần mềm viết bằng ngôn ngữ Rust.\n\n[mirabase/mirabase](https://github.com/mirabase/mirabase) · ⭐ 2,224 · ≈+69/24h\nMirabase là hệ thống ngữ cảnh mã nguồn mở giúp các AI agent chia sẻ tệp, tìm kiếm và bộ nhớ dài hạn qua một API chung.\n→ Đáng chú ý: Giúp tiết kiệm tới 82% token đầu vào và duy trì 96% độ chính xác so với việc xử lý toàn bộ ngữ cảnh thông thường.",
             "color": 2450411
           },
           {
-            "title": "Model & tin AI nổi bật · 31/12/2026",
-            "description": "[SpaceX used Anthropic AI to train Grok](https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html) · ▲ 460 · 💬 391\n*(chưa tóm tắt bằng AI)*\nLiên quan: HN\n\n[Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX](https://github.com/colombo-77/trapman) · ▲ 190 · 💬 51\nTrapman là một hệ thống honeypot mê cung vô tận hoạt động như một tarpit nhằm lãng phí thời gian và token của các tác nhân tấn công AI.\n→ Đáng chú ý: Bảo vệ hệ thống bằng cách đánh lạc hướng các AI attack agent bằng mạng lưới dịch vụ giả lập không có kết nối thoát ra ngoài.\nLiên quan: HN\n\n[Nobody asked for this AI future](https://www.natesilver.net/p/nobody-asked-for-this-ai-future) · ▲ 177 · 💬 193\nBài viết bàn về những lo ngại của cộng đồng đối với tương lai do các phòng thí nghiệm AI vẽ ra, dự báo phản ứng dữ dội có thể xảy ra vào năm 2027.\nLiên quan: HN\n\n[AI artist crash: Spotify biggest AI acts lost 68% of their listeners in 6 months](https://soullessmusic.com/articles/biggest-ai-artists-december-2026) · ▲ 110 · 💬 127\nSố liệu thống kê trên Spotify cho thấy lượng người nghe hàng tháng của các nghệ sĩ AI lớn nhất đã giảm 66% trong vòng sáu tháng cuối năm 2026.\n→ Đáng chú ý: Cung cấp góc nhìn thực tế về sự sụt giảm lượng khán giả nghe nhạc tạo bởi AI trên các nền tảng phát trực tuyến.\nLiên quan: HN\n\n[Jarvis](https://simonwillison.net/2026/Dec/30/jarvis)\nTrải nghiệm điều khiển bằng giọng nói phần mềm Bambu Studio trên máy Mac để mô hình hóa và in đối tượng 3D bằng công cụ Skydive của OpenAI.\n→ Đáng chú ý: Minh họa ứng dụng thực tế của mô hình ngôn ngữ lớn trong việc điều khiển phần mềm kỹ thuật 3D qua giọng nói.",
+            "title": "Model & tin AI nổi bật · 01/01/2027",
+            "description": "[California outlaws free AI tools that won't tag your pictures](https://reclaimthenet.org/california-outlaws-ai-tools-without-image-tagging) · ▲ 188 · 💬 99\nCalifornia ban hành luật mới yêu cầu các nền tảng phân phối công cụ AI tạo sinh phải gắn thẻ ẩn chống giả mạo trên nội dung.\n→ Đáng chú ý: Quy định pháp lý mới ảnh hưởng đến việc phân phối mô hình AI nguồn mở và miễn phí tại khu vực này.\nLiên quan: HN\n\n[Honest errors or fraud? AI audits of scientific papers raise host of questions](https://www.science.org/content/article/honest-errors-or-fraud-ai-audits-scientific-papers-raise-host-questions) · ▲ 139 · 💬 100\n*(chưa tóm tắt bằng AI)*\nLiên quan: HN\n\n[Claude 5.6 now bans genealogical research?](https://imgur.com/a/3YQon9a) · ▲ 124 · 💬 91\n*(chưa tóm tắt bằng AI)*\nLiên quan: HN\n\n[Google treated consent as a 'speed bump' in the AI race – a $1B miscalculation](https://www.theguardian.com/technology/2026/dec/31/google-ai-schools-consent) · ▲ 97 · 💬 36\nGoogle vướng vào khoản phạt lớn từ FTC do tự động bật chatbot Gemini cho trẻ em và học sinh mà không có sự đồng ý của phụ huynh.\nLiên quan: HN\n\n[Grok 5 and River-1-Base](https://simonwillison.net/2026/Dec/31/grok-5-river-1)\nSpaceX công bố mô hình Grok 5 với 1,8 nghìn tỷ tham số, trong khi River ra mắt mô hình mã nguồn mở River-1-Base.\n→ Đáng chú ý: Cung cấp thông tin kỹ thuật minh họa về quy mô siêu máy chủ, token huấn luyện và chi phí phần cứng khi đào tạo mô hình.",
             "color": 8141549,
             "footer": {
               "text": "GitHub ✓ · HN ✓ · HF ✓ · RSS ✓"
@@ -27,85 +27,85 @@
         }
       },
       "item_ids": [
-        "f3643b172228",
-        "3c2c4bf1abaf",
-        "0ea80b8e6395",
-        "45196804f947",
-        "ed9098a7bc84",
-        "0e93454cb215",
-        "ff4476206bc5",
-        "7576effde48e"
+        "c1906e8084eb",
+        "b13d256f403e",
+        "9d96dd51c422",
+        "df776ae752ff",
+        "6503424f519c",
+        "0f4a0e08f828",
+        "bb1429515c27",
+        "1ccd002b76f4"
       ],
       "history": [
         {
-          "url": "https://github.com/hridaya423/kelvin",
+          "url": "https://github.com/LeoBernazzoli/co-op",
           "related_urls": [],
-          "title": "hridaya423/kelvin",
+          "title": "LeoBernazzoli/co-op",
           "source": "github",
-          "sent_date": "2026-12-31"
+          "sent_date": "2027-01-01"
         },
         {
-          "url": "https://github.com/sherwinvishesh/bungee",
+          "url": "https://github.com/rustyardorg/rustyard",
           "related_urls": [],
-          "title": "sherwinvishesh/bungee",
+          "title": "rustyardorg/rustyard",
           "source": "github",
-          "sent_date": "2026-12-31"
+          "sent_date": "2027-01-01"
         },
         {
-          "url": "https://github.com/Joker-x-dev/DeftHand",
+          "url": "https://github.com/mirabase/mirabase",
           "related_urls": [],
-          "title": "Joker-x-dev/DeftHand",
+          "title": "mirabase/mirabase",
           "source": "github",
-          "sent_date": "2026-12-31"
+          "sent_date": "2027-01-01"
         },
         {
-          "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html",
+          "url": "https://reclaimthenet.org/california-outlaws-ai-tools-without-image-tagging",
           "related_urls": [
-            "https://news.ycombinator.com/item?id=51121955"
+            "https://news.ycombinator.com/item?id=51129875"
           ],
-          "title": "SpaceX used Anthropic AI to train Grok",
+          "title": "California outlaws free AI tools that won't tag your pictures",
           "source": "hackernews",
-          "sent_date": "2026-12-31"
+          "sent_date": "2027-01-01"
         },
         {
-          "url": "https://github.com/colombo-77/trapman",
+          "url": "https://www.science.org/content/article/honest-errors-or-fraud-ai-audits-scientific-papers-raise-host-questions",
           "related_urls": [
-            "https://news.ycombinator.com/item?id=51102137"
+            "https://news.ycombinator.com/item?id=51139415"
           ],
-          "title": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
+          "title": "Honest errors or fraud? AI audits of scientific papers raise host of questions",
           "source": "hackernews",
-          "sent_date": "2026-12-31"
+          "sent_date": "2027-01-01"
         },
         {
-          "url": "https://www.natesilver.net/p/nobody-asked-for-this-ai-future",
+          "url": "https://imgur.com/a/3YQon9a",
           "related_urls": [
-            "https://news.ycombinator.com/item?id=51123733"
+            "https://news.ycombinator.com/item?id=51122825"
           ],
-          "title": "Nobody asked for this AI future",
+          "title": "Claude 5.6 now bans genealogical research?",
           "source": "hackernews",
-          "sent_date": "2026-12-31"
+          "sent_date": "2027-01-01"
         },
         {
-          "url": "https://soullessmusic.com/articles/biggest-ai-artists-december-2026",
+          "url": "https://www.theguardian.com/technology/2026/dec/31/google-ai-schools-consent",
           "related_urls": [
-            "https://news.ycombinator.com/item?id=51113632"
+            "https://news.ycombinator.com/item?id=51137617"
           ],
-          "title": "AI artist crash: Spotify biggest AI acts lost 68% of their listeners in 6 months",
+          "title": "Google treated consent as a 'speed bump' in the AI race – a $1B miscalculation",
           "source": "hackernews",
-          "sent_date": "2026-12-31"
+          "sent_date": "2027-01-01"
         },
         {
-          "url": "https://simonwillison.net/2026/Dec/30/jarvis",
+          "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1",
           "related_urls": [],
-          "title": "Jarvis",
+          "title": "Grok 5 and River-1-Base",
           "source": "rss",
-          "sent_date": "2026-12-31"
+          "sent_date": "2027-01-01"
         }
       ],
-      "status": "sent",
-      "sent_at": "2026-12-31T02:48:27.205449Z"
+      "status": "pending",
+      "sent_at": null
     }
   ],
   "mode": "daily",
-  "request_id": "52888917514"
+  "request_id": "53077861109"
 }
