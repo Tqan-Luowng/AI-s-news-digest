@@ -449,5 +449,70 @@
     "title": "Grok 5 and River-1-Base",
     "source": "rss",
     "sent_date": "2027-01-01"
+  },
+  {
+    "url": "https://github.com/anomalyco/bleed",
+    "related_urls": [],
+    "title": "anomalyco/bleed",
+    "source": "github",
+    "sent_date": "2027-01-02"
+  },
+  {
+    "url": "https://github.com/lusor-ai/phone-cli",
+    "related_urls": [],
+    "title": "lusor-ai/phone-cli",
+    "source": "github",
+    "sent_date": "2027-01-02"
+  },
+  {
+    "url": "https://github.com/realMatthewhsu/folkbench-mcp",
+    "related_urls": [],
+    "title": "realMatthewhsu/folkbench-mcp",
+    "source": "github",
+    "sent_date": "2027-01-02"
+  },
+  {
+    "url": "https://www.tamilguardian.com/content/sri-lankan-academy-continues-training-hundreds-spread-racist-ai-content-britain-despite",
+    "related_urls": [
+      "https://news.ycombinator.com/item?id=51130327"
+    ],
+    "title": "Sri Lankan 'academy' trains hundreds to flood Britain with AI-generated hate",
+    "source": "hackernews",
+    "sent_date": "2027-01-02"
+  },
+  {
+    "url": "https://news.ycombinator.com/item?id=51146328",
+    "related_urls": [],
+    "title": "Ask HN: What career will you switch to when AI replaces developers?",
+    "source": "hackernews",
+    "sent_date": "2027-01-02"
+  },
+  {
+    "url": "https://news.ycombinator.com/item?id=51147014",
+    "related_urls": [],
+    "title": "Ask HN: What tools are you using to avoid AI lock in?",
+    "source": "hackernews",
+    "sent_date": "2027-01-02"
+  },
+  {
+    "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+    "related_urls": [],
+    "title": "openbmb/MiniCPM-o-5_5",
+    "source": "huggingface",
+    "sent_date": "2027-01-02"
+  },
+  {
+    "url": "https://huggingface.co/riverai-org/River-1-Base",
+    "related_urls": [],
+    "title": "riverai-org/River-1-Base",
+    "source": "huggingface",
+    "sent_date": "2027-01-02"
+  },
+  {
+    "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms",
+    "related_urls": [],
+    "title": "2026 in LLMs: The year of tools in a loop",
+    "source": "rss",
+    "sent_date": "2027-01-02"
   }
 ]
