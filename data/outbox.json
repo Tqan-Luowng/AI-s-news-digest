@@ -1,5 +1,5 @@
 {
-  "run_date": "2027-01-01",
+  "run_date": "2027-01-02",
   "degraded": false,
   "reasons": [],
   "messages": [
@@ -9,13 +9,13 @@
       "payload": {
         "embeds": [
           {
-            "title": "Repo GitHub nổi bật · 01/01/2027",
-            "description": "[LeoBernazzoli/co-op](https://github.com/LeoBernazzoli/co-op) · ⭐ 1,014 · ≈+148/24h\nPlugin co-op giúp các coding agent tránh xung đột mã nguồn khi nhiều thành viên cùng chỉnh sửa một repository.\n\n[rustyardorg/rustyard](https://github.com/rustyardorg/rustyard) · ⭐ 2,171 · ≈+80/24h\nRustyard là kho ứng dụng và trình quản lý gói mã nguồn mở dành riêng cho các phần mềm viết bằng ngôn ngữ Rust.\n\n[mirabase/mirabase](https://github.com/mirabase/mirabase) · ⭐ 2,224 · ≈+69/24h\nMirabase là hệ thống ngữ cảnh mã nguồn mở giúp các AI agent chia sẻ tệp, tìm kiếm và bộ nhớ dài hạn qua một API chung.\n→ Đáng chú ý: Giúp tiết kiệm tới 82% token đầu vào và duy trì 96% độ chính xác so với việc xử lý toàn bộ ngữ cảnh thông thường.",
+            "title": "Repo GitHub nổi bật · 02/01/2027",
+            "description": "[anomalyco/bleed](https://github.com/anomalyco/bleed) · ⭐ 2,138 · ≈+1,043/24h\nBleed la cong cu thiet ke trinh duyet tich hop bo khung lam viec gom thiet ke, anh, shader va ma nguon, ho tro ket noi AI agent qua MCP.\n\n[lusor-ai/phone-cli](https://github.com/lusor-ai/phone-cli) · ⭐ 719 · ≈+171/24h\nPhone-cli cung cap cho agent lap trinh cong cu dong lenh va may chủ MCP đe dieu khien truc tiep dien thoai thuan tien.\n→ Đáng chú ý: Giup agent tu dong hoa thao tac tren thiet bị that hoac gia lap qua giao thuc MCP, ho tro quy trinh kiem thu va van hanh.\n\n[realMatthewhsu/folkbench-mcp](https://github.com/realMatthewhsu/folkbench-mcp) · ⭐ 1,398 · ≈+188/24h\nFolkbench MCP la he thong tich hop may chu MCP giup cung cap kha nang danh gia va kiem thu API trung gian cho tro ly AI.\n→ Đáng chú ý: Ho tro AI developer theo doi hieu nang va chi phi cua cac API trung gian thong qua giao thuc MCP tich hop san.",
             "color": 2450411
           },
           {
-            "title": "Model & tin AI nổi bật · 01/01/2027",
-            "description": "[California outlaws free AI tools that won't tag your pictures](https://reclaimthenet.org/california-outlaws-ai-tools-without-image-tagging) · ▲ 188 · 💬 99\nCalifornia ban hành luật mới yêu cầu các nền tảng phân phối công cụ AI tạo sinh phải gắn thẻ ẩn chống giả mạo trên nội dung.\n→ Đáng chú ý: Quy định pháp lý mới ảnh hưởng đến việc phân phối mô hình AI nguồn mở và miễn phí tại khu vực này.\nLiên quan: HN\n\n[Honest errors or fraud? AI audits of scientific papers raise host of questions](https://www.science.org/content/article/honest-errors-or-fraud-ai-audits-scientific-papers-raise-host-questions) · ▲ 139 · 💬 100\n*(chưa tóm tắt bằng AI)*\nLiên quan: HN\n\n[Claude 5.6 now bans genealogical research?](https://imgur.com/a/3YQon9a) · ▲ 124 · 💬 91\n*(chưa tóm tắt bằng AI)*\nLiên quan: HN\n\n[Google treated consent as a 'speed bump' in the AI race – a $1B miscalculation](https://www.theguardian.com/technology/2026/dec/31/google-ai-schools-consent) · ▲ 97 · 💬 36\nGoogle vướng vào khoản phạt lớn từ FTC do tự động bật chatbot Gemini cho trẻ em và học sinh mà không có sự đồng ý của phụ huynh.\nLiên quan: HN\n\n[Grok 5 and River-1-Base](https://simonwillison.net/2026/Dec/31/grok-5-river-1)\nSpaceX công bố mô hình Grok 5 với 1,8 nghìn tỷ tham số, trong khi River ra mắt mô hình mã nguồn mở River-1-Base.\n→ Đáng chú ý: Cung cấp thông tin kỹ thuật minh họa về quy mô siêu máy chủ, token huấn luyện và chi phí phần cứng khi đào tạo mô hình.",
+            "title": "Model & tin AI nổi bật · 02/01/2027",
+            "description": "[Sri Lankan 'academy' trains hundreds to flood Britain with AI-generated hate](https://www.tamilguardian.com/content/sri-lankan-academy-continues-training-hundreds-spread-racist-ai-content-britain-despite) · ▲ 529 · 💬 548\n*(chưa tóm tắt bằng AI)*\nLiên quan: HN\n\n[Ask HN: What career will you switch to when AI replaces developers?](https://news.ycombinator.com/item?id=51146328) · ▲ 429 · 💬 901\n*(chưa tóm tắt bằng AI)*\n\n[Ask HN: What tools are you using to avoid AI lock in?](https://news.ycombinator.com/item?id=51147014) · ▲ 302 · 💬 275\nThao luan ve viec su dung cac cong cu va mo hinh nao de tranh tinh trang phu thuoc qua muc vao mot nha cung cap AI duy nhat.\n\n[openbmb/MiniCPM-o-5\\_5](https://huggingface.co/openbmb/MiniCPM-o-5_5) · ❤ 1,099 · ↓ 6,204\nMiniCPM-o 5.5 la mo hinh agent da phuong thuc song song toan phan \\(full-duplex\\) dua tren kien truc MoE 35B.\n\n[riverai-org/River-1-Base](https://huggingface.co/riverai-org/River-1-Base) · ❤ 420 · ↓ 15\nRiver-1 Base la mo hinh nen tang MoE 2.66T tham so voi do dai ngu cảnh nguyen ban len den 1 trieu token.\n\n[2026 in LLMs: The year of tools in a loop](https://simonwillison.net/2027/Jan/1/2026-in-llms)\nTong ket nam 2026 trong linh vuc LLM, noi cac agent chay cong cu trong vong lap da bien doi sau sac nganh phat trien phan mem.\n→ Đáng chú ý: Danh dau su chuyen dich sang the he mo hinh giai quyet muc tieu va thuc thi tac vu phuc tap tu dong.",
             "color": 8141549,
             "footer": {
               "text": "GitHub ✓ · HN ✓ · HF ✓ · RSS ✓"
@@ -27,85 +27,87 @@
         }
       },
       "item_ids": [
-        "c1906e8084eb",
-        "b13d256f403e",
-        "9d96dd51c422",
-        "df776ae752ff",
-        "6503424f519c",
-        "0f4a0e08f828",
-        "bb1429515c27",
-        "1ccd002b76f4"
+        "ba45a60b043c",
+        "02e8df3531e7",
+        "474a2cb13ec7",
+        "e1ff8df9af79",
+        "6eb3248358fc",
+        "0e36a018a7a9",
+        "b9374b63065b",
+        "10cb455c0546",
+        "aafb8bd68d2a"
       ],
       "history": [
         {
-          "url": "https://github.com/LeoBernazzoli/co-op",
+          "url": "https://github.com/anomalyco/bleed",
           "related_urls": [],
-          "title": "LeoBernazzoli/co-op",
+          "title": "anomalyco/bleed",
           "source": "github",
-          "sent_date": "2027-01-01"
+          "sent_date": "2027-01-02"
         },
         {
-          "url": "https://github.com/rustyardorg/rustyard",
+          "url": "https://github.com/lusor-ai/phone-cli",
           "related_urls": [],
-          "title": "rustyardorg/rustyard",
+          "title": "lusor-ai/phone-cli",
           "source": "github",
-          "sent_date": "2027-01-01"
+          "sent_date": "2027-01-02"
         },
         {
-          "url": "https://github.com/mirabase/mirabase",
+          "url": "https://github.com/realMatthewhsu/folkbench-mcp",
           "related_urls": [],
-          "title": "mirabase/mirabase",
+          "title": "realMatthewhsu/folkbench-mcp",
           "source": "github",
-          "sent_date": "2027-01-01"
+          "sent_date": "2027-01-02"
         },
         {
-          "url": "https://reclaimthenet.org/california-outlaws-ai-tools-without-image-tagging",
+          "url": "https://www.tamilguardian.com/content/sri-lankan-academy-continues-training-hundreds-spread-racist-ai-content-britain-despite",
           "related_urls": [
-            "https://news.ycombinator.com/item?id=51129875"
+            "https://news.ycombinator.com/item?id=51130327"
           ],
-          "title": "California outlaws free AI tools that won't tag your pictures",
+          "title": "Sri Lankan 'academy' trains hundreds to flood Britain with AI-generated hate",
           "source": "hackernews",
-          "sent_date": "2027-01-01"
+          "sent_date": "2027-01-02"
         },
         {
-          "url": "https://www.science.org/content/article/honest-errors-or-fraud-ai-audits-scientific-papers-raise-host-questions",
-          "related_urls": [
-            "https://news.ycombinator.com/item?id=51139415"
-          ],
-          "title": "Honest errors or fraud? AI audits of scientific papers raise host of questions",
-          "source": "hackernews",
-          "sent_date": "2027-01-01"
-        },
-        {
-          "url": "https://imgur.com/a/3YQon9a",
-          "related_urls": [
-            "https://news.ycombinator.com/item?id=51122825"
-          ],
-          "title": "Claude 5.6 now bans genealogical research?",
-          "source": "hackernews",
-          "sent_date": "2027-01-01"
-        },
-        {
-          "url": "https://www.theguardian.com/technology/2026/dec/31/google-ai-schools-consent",
-          "related_urls": [
-            "https://news.ycombinator.com/item?id=51137617"
-          ],
-          "title": "Google treated consent as a 'speed bump' in the AI race – a $1B miscalculation",
-          "source": "hackernews",
-          "sent_date": "2027-01-01"
-        },
-        {
-          "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1",
+          "url": "https://news.ycombinator.com/item?id=51146328",
           "related_urls": [],
-          "title": "Grok 5 and River-1-Base",
+          "title": "Ask HN: What career will you switch to when AI replaces developers?",
+          "source": "hackernews",
+          "sent_date": "2027-01-02"
+        },
+        {
+          "url": "https://news.ycombinator.com/item?id=51147014",
+          "related_urls": [],
+          "title": "Ask HN: What tools are you using to avoid AI lock in?",
+          "source": "hackernews",
+          "sent_date": "2027-01-02"
+        },
+        {
+          "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+          "related_urls": [],
+          "title": "openbmb/MiniCPM-o-5_5",
+          "source": "huggingface",
+          "sent_date": "2027-01-02"
+        },
+        {
+          "url": "https://huggingface.co/riverai-org/River-1-Base",
+          "related_urls": [],
+          "title": "riverai-org/River-1-Base",
+          "source": "huggingface",
+          "sent_date": "2027-01-02"
+        },
+        {
+          "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms",
+          "related_urls": [],
+          "title": "2026 in LLMs: The year of tools in a loop",
           "source": "rss",
-          "sent_date": "2027-01-01"
+          "sent_date": "2027-01-02"
         }
       ],
-      "status": "sent",
-      "sent_at": "2027-01-01T02:46:59.441403Z"
+      "status": "pending",
+      "sent_at": null
     }
   ],
   "mode": "daily",
-  "request_id": "53077861109"
+  "request_id": "53237409909"
 }
